@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinación Judicial de la Pena y Acuerdo Plenario 001-2023 — Compendio de Estudio</title>
+<style>
+  :root {
+    --bg-outer: #FAFAF9;
+    --bg-card: #FFFFFF;
+    --text-main: #292524;
+    --text-muted: #57534E;
+    --heading-primary: #0f172a;
+    --heading-accent: #1e3a8a;
+    --border-soft: #E9E9E7;
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-outer);
+    color: var(--text-main);
+    font-size: 18.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barra Superior Fija */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--heading-primary);
+    letter-spacing: -0.01em;
+    min-width: 0;
+  }
+
+  .topbar-brand-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-badge {
+    background: #1e3a8a;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background: #FFFFFF;
+    color: var(--heading-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-nav:hover {
+    background: #F7F6F3;
+    border-color: #D6D3D1;
+  }
+
+  .btn-nav.btn-pdf {
+    background: #0f172a;
+    color: #FFFFFF;
+    border-color: #0f172a;
+  }
+
+  .btn-nav.btn-pdf:hover {
+    background: #1e293b;
+  }
+
+  .btn-nav svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Overlay y Menú Lateral Desplegable (Offcanvas Drawer) */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(350px, 88vw);
+    background: #FFFFFF;
+    z-index: 210;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .drawer-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    background: #F7F6F3;
+    color: var(--heading-primary);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-close:hover {
+    background: #E9E9E7;
+  }
+
+  .drawer-nav {
+    padding: 14px 16px 28px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .drawer-nav ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  .drawer-nav li {
+    margin-bottom: 4px;
+  }
+
+  .drawer-link-mod {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--heading-accent);
+    text-decoration: none;
+    line-height: 1.35;
+    margin-top: 8px;
+  }
+
+  .drawer-link-mod:hover {
+    background: #EFF6FF;
+  }
+
+  .drawer-link-sub {
+    display: block;
+    padding: 7px 10px 7px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+    line-height: 1.35;
+    border-left: 2px solid var(--border-soft);
+    margin-left: 8px;
+  }
+
+  .drawer-link-sub:hover {
+    background: #F7F6F3;
+    border-left-color: var(--heading-accent);
+    color: var(--heading-primary);
+  }
+
+  /* Contenedor Principal */
+  .page-wrap {
+    max-width: 860px;
+    margin: 28px auto 64px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 44px 48px 56px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+  }
+
+  /* Cabecera del Documento */
+  .doc-header {
+    padding-bottom: 28px;
+    margin-bottom: 34px;
+    border-bottom: 2px solid var(--border-soft);
+  }
+
+  .doc-kicker {
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--heading-accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .doc-subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #F7F6F3;
+    border: 1px solid var(--border-soft);
+    color: #37352F;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  /* Jerarquía de Encabezados */
+  h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-top: 46px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E2E8F0;
+    scroll-margin-top: 76px;
+  }
+
+  h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--heading-accent);
+    line-height: 1.35;
+    margin-top: 34px;
+    margin-bottom: 14px;
+    scroll-margin-top: 76px;
+  }
+
+  h4 {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 16px;
+  }
+
+  strong {
+    font-weight: 700;
+    color: #1C1917;
+  }
+
+  ul, ol {
+    margin: 0 0 18px 24px;
+  }
+
+  li {
+    margin-bottom: 9px;
+  }
+
+  li > ul, li > ol {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* Micro-cajas Semánticas Notion */
+  .box {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .box p:last-child, .box ul:last-child, .box ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .box-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .box-def {
+    background: #F7F6F3;
+    border-left: 4px solid #37352F;
+  }
+  .box-def .box-label { color: #37352F; }
+
+  .box-caso {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+  }
+  .box-caso .box-label { color: #1E40AF; }
+
+  .box-alerta {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+  }
+  .box-alerta .box-label { color: #991B1B; }
+
+  .box-clave {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+  }
+  .box-clave .box-label { color: #92400E; }
+
+  .box-ok {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+  }
+  .box-ok .box-label { color: #065F46; }
+
+  /* Fórmulas limpias */
+  .formula-line {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-weight: 700;
+    color: var(--heading-primary);
+    text-align: center;
+    font-size: 18px;
+    overflow-x: auto;
+  }
+
+  /* Rejillas de Comparación */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--heading-accent);
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+
+  /* Flujo Visual (Diagrama CSS Flexbox) */
+  .flow-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .flow-item {
+    flex: 1 1 165px;
+    background: #F7F6F3;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+  }
+
+  .flow-num {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .flow-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin-bottom: 4px;
+  }
+
+  .flow-desc {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Tablas Responsivas */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    margin: 22px 0;
+    background: #FFFFFF;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
+
+  th {
+    background: #F7F6F3;
+    color: var(--heading-primary);
+    font-weight: 800;
+    text-align: left;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Responsivo Móvil */
+  @media (max-width: 640px) {
+    .page-wrap {
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      padding: 24px 18px 44px;
+    }
+
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 19.5px; }
+
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .topbar {
+      padding: 10px 14px;
+    }
+  }
+
+  /* Motor de Impresión PDF */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      background: #FFFFFF !important;
+      color: #292524 !important;
+      font-size: 12.5pt;
+      line-height: 1.55;
+    }
+
+    .page-wrap {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    h1, h2, h3, h4, strong, th {
+      font-weight: 800 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    strong {
+      font-weight: 700 !important;
+    }
+
+    h2, h3 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .box, .card, .table-wrap, .flow-steps, .formula-line {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    table {
+      min-width: 100%;
+      font-size: 10.5pt;
+    }
+
+    @page {
+      margin: 16mm 15mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Barra Superior Fija -->
+  <header class="topbar no-print">
+    <div class="topbar-brand">
+      <span class="topbar-badge">Derecho Penal</span>
+      <span class="topbar-brand-text">Determinación Judicial de la Pena</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-nav" id="openDrawerBtn" aria-label="Abrir índice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        Índice
+      </button>
+      <button type="button" class="btn-nav btn-pdf" id="printPdfBtn" aria-label="Exportar a PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor del Drawer Lateral (Se poblará automáticamente en el Lote Final) -->
+  <div class="drawer-overlay no-print" id="drawerOverlay"></div>
+  <aside class="drawer no-print" id="drawerPanel" aria-label="Índice de contenidos">
+    <div class="drawer-header">
+      <span class="drawer-title">Índice del Compendio</span>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <ul id="drawerNavList"></ul>
+    </nav>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="page-wrap">
+
+    <!-- Cabecera del Documento -->
+    <div class="doc-header">
+      <div class="doc-kicker">Derecho Penal Peruano • Dosimetría Judicial y Litigación</div>
+      <h1>Determinación Judicial de la Pena y Acuerdo Plenario N.° 001-2023/CIJ-112</h1>
+      <p class="doc-subtitle">Compendio integral de estudio: conceptos fundamentales, determinación cualitativa, principios rectores y excepciones del Acuerdo Plenario 001-2023, dosimetría cuantitativa (Sistema de Tercios y Sistema Escalonado) y cálculo práctico de la Pena de Multa.</p>
+      <div class="tag-row">
+        <span class="tag">Código Penal Peruano</span>
+        <span class="tag">Acuerdo Plenario 001-2023</span>
+        <span class="tag">Sistema de Tercios</span>
+        <span class="tag">Sistema Escalonado</span>
+        <span class="tag">Art. 188 y 189 CP</span>
+        <span class="tag">Pena de Multa (Arts. 41–45 CP)</span>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MÓDULO 1 -->
+    <!-- ===================================================== -->
+    <h2 id="mod-1">MÓDULO 1: Conceptos Fundamentales y Estructura de la Determinación Judicial de la Pena</h2>
+
+    <h3 id="sub-1-1">Submódulo 1.1: Conceptualización previa: pena abstracta, judicial y ejecutiva</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Antes de que un juez saque la calculadora para imponer una condena, necesita tener claro en qué cancha está jugando y quién tiene la pelota en cada momento del proceso penal. En el sistema punitivo, la sanción no nace ni se aplica de un solo golpe; atraviesa tres momentos históricos y funcionales distintos, liderados por tres actores diferentes del Estado: el que crea la ley, el que juzga el caso concreto y el que vigila que la condena se cumpla. Si mezclas estas tres etapas en un escrito o en una audiencia, pierdes rigor técnico al instante.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • El Traje a Medida</span>
+      <p>Piénsalo como comprar un traje a medida. Primero entras a una tienda y ves el catálogo general con tallas estándar que van desde la S hasta la XL: ese rango general diseñado para todo el público es la <strong>pena abstracta</strong>. Luego pasa el sastre, te toma tus medidas exactas (hombros, cintura, largo de brazo) y confecciona una prenda única para ti: esa es la <strong>pena judicial o concreta</strong>. Finalmente, te pones el traje y lo usas en tu día a día, ajustándolo si subes o bajas de peso con el tiempo: esa es la <strong>pena ejecutiva</strong>.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El material establece que, antes de abordar el cálculo mismo de la sanción, es indispensable diferenciar tres categorías conceptuales fundamentales bajo la pregunta rectora de qué conceptos debemos tener en cuenta para determinar la pena (Diap. 2):</p>
+
+    <div class="box box-def">
+      <span class="box-label">Categorías Conceptuales Fundamentales (Diap. 2)</span>
+      <ul>
+        <li><strong>Pena abstracta o legal:</strong> Es el marco punitivo genérico establecido previamente por el legislador en el tipo penal (el extremo mínimo y el extremo máximo conminado en la norma antes de que ocurra cualquier delito en particular).</li>
+        <li><strong>Pena judicial o concreta:</strong> Es la sanción específica que el órgano jurisdiccional individualiza e impone al acusado tras valorar las circunstancias del hecho delictivo, su grado de responsabilidad y las reglas de dosimetría aplicables al caso concreto.</li>
+        <li><strong>Pena ejecutiva (o fase de ejecución de la pena):</strong> Es la etapa posterior a la sentencia firme en la que se materializa el cumplimiento efectivo de la sanción impuesta, bajo el control de la autoridad penitenciaria y del juez de ejecución (Diap. 2).</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • División de Poderes y Legalidad</span>
+      <p>En la dogmática penal peruana (como desarrolla Víctor Prado Saldarriaga en su teoría de la determinación de la pena), esta tripartición responde al <strong>principio de división de poderes y legalidad (Art. II del Título Preliminar del Código Penal)</strong>:</p>
+      <ol>
+        <li>La <strong>conminación legal (pena abstracta)</strong> corresponde exclusivamente al Poder Legislativo.</li>
+        <li>La <strong>determinación judicial (pena concreta)</strong> es potestad exclusiva del Poder Judicial (<strong>Arts. 45, 45-A y 46 del Código Penal</strong>).</li>
+        <li>La <strong>ejecución penal (pena ejecutiva)</strong> se rige por el <strong>Código de Ejecución Penal (D. Leg. N.° 654)</strong> y el <strong>principio de humanidad de las penas (Art. IX del Título Preliminar del CP)</strong>, donde operan instituciones como los beneficios penitenciarios (semilibertad, liberación condicional, redención de pena por trabajo o educación), que modifican la forma o tiempo de cumplimiento pero jamás reabren el cálculo de la sentencia.</li>
+      </ol>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que asumes la defensa técnica de un patrocinado acusado por el delito de <strong>robo simple (Art. 188 del Código Penal)</strong>, sancionado con pena privativa de libertad <strong>no menor de 3 ni mayor de 8 años</strong>. Tras el juicio oral, el Juzgado Penal Colegiado lo condena a <strong>4 años</strong> de pena privativa de libertad efectiva. Dos años después, ya internado en el penal de Lurigancho, tu cliente acumula certificados de estudio y trabajo y te pide solicitar su liberación condicional.</p>
+    <p>¿Cómo razona un litigante experto separando estos tres planos?</p>
+    <ol>
+      <li><strong>En el plano de la pena abstracta:</strong> Identificas el techo y el piso legal fijados por el Congreso (3 a 8 años). Sabes que el juez no puede moverse fuera de ese marco salvo que concurra una causal de disminución o incremento de punibilidad.</li>
+      <li><strong>En el plano de la pena judicial o concreta:</strong> Controlas la motivación de la sentencia (4 años). Verificas que el juez haya respetado el sistema de tercios y no haya inventado agravantes inexistentes para subir de los 3 años mínimos.</li>
+      <li><strong>En el plano de la pena ejecutiva:</strong> Cuando pides la liberación condicional a los 2 años, no le pides al juez que "recalcule" la sentencia de 4 años (cosa juzgada), sino que evalúe el cumplimiento del tratamiento resocializador durante la ejecución penal.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <div class="box box-alerta">
+      <span class="box-label">Advertencia Técnica en Audiencia</span>
+      <p>El error más frecuente en audiencias de control de acusación y juicio oral es confundir criterios de ejecución penal con criterios de determinación judicial de la pena, o invocar principios propios de la fase ejecutiva para exigirle al juez de juzgamiento que baje la pena por debajo del mínimo legal. Como veremos más adelante en el <strong>Acuerdo Plenario 001-2023 (Diap. 5)</strong>, la Corte Suprema ya cerró esa puerta: los principios diseñados para humanizar la ejecución de una condena ya impuesta no autorizan al juez a perforar el piso de la pena abstracta al momento de sentenciar.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th>Pena Abstracta o Legal</th>
+            <th>Pena Judicial o Concreta</th>
+            <th>Pena Ejecutiva</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Actor principal</strong></td>
+            <td>Poder Legislativo (Congreso).</td>
+            <td>Poder Judicial (Juez de Juzgamiento).</td>
+            <td>Administración Penitenciaria (INPE) y Juez de Ejecución.</td>
+          </tr>
+          <tr>
+            <td><strong>Momento procesal</strong></td>
+            <td>Anterior al delito (vigencia de la ley penal).</td>
+            <td>Sentencia condenatoria (individualización).</td>
+            <td>Posterior a la sentencia firme (cumplimiento).</td>
+          </tr>
+          <tr>
+            <td><strong>Naturaleza</strong></td>
+            <td>Rango general e impersonal (mínimo y máximo).</td>
+            <td>Cuantía exacta y personalizada para el condenado.</td>
+            <td>Materialización real, régimen carcelario y beneficios.</td>
+          </tr>
+          <tr>
+            <td><strong>Ejemplo práctico</strong></td>
+            <td>"No menor de 3 ni mayor de 8 años" (Art. 188 CP).</td>
+            <td>"Se impone 4 años de pena privativa de libertad".</td>
+            <td>Cumplimiento de 2 años en penal + liberación condicional.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Caso de Validación)</h4>
+    <p><strong>Supuesto planteado:</strong> En una audiencia de alegatos de clausura, el abogado de un coimputado pide al colegiado que, al momento de fijar la pena concreta en la sentencia, aplique el principio de humanidad de las penas y el fin resocializador del régimen penitenciario para imponerle una condena por debajo del mínimo abstracto previsto en el Código Penal, argumentando que las cárceles están hacinadas y su cliente ya mostró arrepentimiento.</p>
+    <p><strong>Diagnóstico técnico:</strong> Esa defensa confunde el plano de la <strong>pena ejecutiva</strong> (régimen penitenciario y resocialización durante el cumplimiento de la condena) con el plano de la <strong>pena judicial o concreta</strong> (sujeta al marco de la <strong>pena abstracta</strong> fijado por el legislador conforme al principio de legalidad), argumento destinado al fracaso porque los principios de ejecución penal no autorizan a perforar el piso legal al sentenciar.</p>
+
+    <h3 id="sub-1-2">Submódulo 1.2: Alcance y etapas de la determinación judicial de la pena</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Cuando la gente escucha "determinación judicial de la pena", suele pensar que el juez simplemente tira un número de años al aire según qué tan grave le pareció el delito. En realidad, determinar la pena es un procedimiento quirúrgico compuesto por tres decisiones escalonadas. El juez no puede saltar directo a calcular meses y años sin antes responder tres preguntas en estricto orden lógico: ¿qué tipo de castigo corresponde? (cualitativa), ¿cuánto tiempo o monto exacto va a durar ese castigo? (cuantitativa) y ¿cómo se ajusta esa sanción a la persona concreta que tiene enfrente? (individualización).</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • El Diagnóstico del Médico</span>
+      <p>Piénsalo como el trabajo de un médico cuando diagnostica a un paciente con una infección. Primero decide la clase de tratamiento que necesita: ¿pastillas, inyecciones o cirugía? (eso es lo <strong>cualitativo</strong>). Segundo, calcula la dosis exacta: ¿cuántos miligramos y por cuántos días? (eso es lo <strong>cuantitativo</strong>). Tercero, ajusta la receta a la persona real: si el paciente es alérgico, adulto mayor o tiene bajo peso, afina la prescripción para ese ser humano específico (eso es la <strong>individualización</strong>). Si el médico empieza calculando miligramos antes de saber qué medicina va a dar, la receta sale mal desde el arranque.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El documento responde a la pregunta fundamental sobre en qué consiste la determinación judicial de la pena desglosando esta institución en tres dimensiones o componentes operativos esenciales (Diap. 3):</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Determinación Cualitativa</div>
+        <p>Consiste en identificar y seleccionar la <strong>clase o naturaleza de pena</strong> que corresponde aplicar al caso concreto dentro del catálogo legal previsto para el delito (por ejemplo, decidir si procede pena privativa de libertad, multa, limitativa de derechos o restrictiva de libertad).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Determinación Cuantitativa</div>
+        <p>Consiste en fijar la <strong>extensión, duración o monto exacto</strong> de la pena ya seleccionada (años, meses, días, días-multa o jornadas de prestación de servicios), aplicando las reglas aritméticas y los sistemas de dosimetría previstos por la ley.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Individualización de la Pena</div>
+        <p>Consiste en la <strong>adecuación personalísima</strong> de la sanción a las condiciones particulares del agente y del hecho concreto (culpabilidad, circunstancias personales, forma de ejecución efectiva o suspendida), logrando que la respuesta punitiva deje de ser un cálculo abstracto y se ajuste al sujeto responsable (Diap. 3).</p>
+      </div>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Acuerdo Plenario N.° 1-2008/CJ-116</span>
+      <p>En la dogmática penal peruana (Prado Saldarriaga) y en el <strong>Acuerdo Plenario N.° 1-2008/CJ-116</strong>, la determinación judicial de la pena se define como el procedimiento técnico y valorativo mediante el cual el órgano jurisdiccional identifica y decide la calidad, intensidad y forma de ejecución de las consecuencias jurídicas del delito. En la práctica forense, esta secuencia es estricta: primero se define la calidad (pena principal y accesoria, si las hay), luego la cantidad (pena básica y pena concreta mediante tercios o escalones) y finalmente la individualización operativa (si la pena privativa de libertad resultante será efectiva o suspendida en su ejecución conforme al <strong>Art. 57 del Código Penal</strong>, o convertida conforme al <strong>Art. 52</strong>).</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que un Juzgado Penal Unipersonal debe sentenciar a un funcionario público por un delito cuya pena abstracta en el Código Penal establece: <em>"pena privativa de libertad no menor de dos ni mayor de cinco años, e inhabilitación conforme al artículo 36"</em>.</p>
+    <p>¿Cómo razona y ordena su sentencia el juez paso a paso usando esta estructura?</p>
+    <ol>
+      <li><strong>En el plano de la determinación cualitativa:</strong> El juez verifica que el tipo penal conmina dos clases de penas principales conjuntas: una pena privativa de libertad y una pena limitativa de derechos (inhabilitación). Antes de hacer cualquier suma o resta, deja sentado qué tipos de sanción va a imponer.</li>
+      <li><strong>En el plano de la determinación cuantitativa:</strong> Toma cada clase de pena por separado y calcula su extensión exacta dentro de los rangos legales: fija 3 años para la pena privativa de libertad y 2 años para la inhabilitación.</li>
+      <li><strong>En el plano de la individualización de la pena:</strong> Evalúa las condiciones concretas del procesado (carece de antecedentes, tiene arraigo familiar y laboral, y el pronóstico de conducta futura es favorable) para decidir cómo se materializará esa sanción en su esfera personal, determinando que los 3 años de privación de libertad se dicten con carácter de pena suspendida bajo reglas de conducta.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <p>Una cáscara de plátano muy común en audiencias y exámenes es confundir <strong>"determinación cuantitativa"</strong> con <strong>"individualización de la pena"</strong> como si fueran sinónimos. Aunque en el lenguaje cotidiano los abogados suelen usar "individualizar la pena" para referirse a todo el proceso de calcular años, técnicamente no son lo mismo: la <strong>determinación cuantitativa</strong> es la operación lógico-matemática de medir la magnitud de la sanción dentro del espacio punitivo, mientras que la <strong>individualización</strong> es el juicio valorativo final que personaliza esa medida al sujeto concreto (incluyendo su forma de cumplimiento). Otra falla habitual en sentencias apelables ocurre cuando el juez omite motivar la determinación cualitativa en delitos que prevén penas alternativas (por ejemplo, prisión o prestación de servicios a la comunidad) y pasa directo a imponer prisión sin explicar por qué descartó la pena menos lesiva.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Pregunta clave del Juez</th>
+            <th>Objeto de decisión</th>
+            <th>Ejemplo en sentencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Determinación Cualitativa</strong></td>
+            <td>¿Qué tipo de pena corresponde?</td>
+            <td>La clase o especie de sanción penal aplicable.</td>
+            <td>Seleccionar pena privativa de libertad y pena de multa.</td>
+          </tr>
+          <tr>
+            <td><strong>Determinación Cuantitativa</strong></td>
+            <td>¿Cuánto tiempo o monto dura?</td>
+            <td>La extensión numérica exacta de cada pena elegida.</td>
+            <td>Fijar 4 años de privación de libertad y 180 días-multa.</td>
+          </tr>
+          <tr>
+            <td><strong>Individualización de la Pena</strong></td>
+            <td>¿Cómo se ajusta a este sujeto?</td>
+            <td>La personalización final y modalidad de cumplimiento al agente concreto.</td>
+            <td>Adecuar la sanción a sus condiciones personales y definir su ejecución efectiva o suspendida.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Resolución Validada)</h4>
+    <p><strong>Extracto hipotético evaluado:</strong> <em>"Considerando que el artículo 122 del Código Penal sanciona las lesiones leves con pena privativa de libertad no menor de dos ni mayor de cinco años; este Juzgado procede directamente a realizar el cálculo aritmético y fija la pena en tres años, sin analizar previamente si corresponde otra clase de pena ni evaluar las condiciones personales del acusado para su ejecución."</em></p>
+
+    <div class="box box-ok">
+      <span class="box-label">Diagnóstico Validado en Pizarra</span>
+      <ol>
+        <li><strong>Ejecutó únicamente la determinación cuantitativa:</strong> El juez saltó directo a la operación aritmética para fijar el quantum numérico ("tres años"), respondiendo solo a la pregunta de cuánto dura la sanción.</li>
+        <li><strong>Omitió la determinación cualitativa:</strong> No fundamentó la elección de la clase o naturaleza de pena aplicable al caso antes de medirla.</li>
+        <li><strong>Omitió la individualización de la pena:</strong> Prescindió de valorar las condiciones particulares del agente y del hecho concreto para adecuar la sanción y definir su modalidad de cumplimiento.</li>
+      </ol>
+      <p>En la cancha real, una sentencia así cae en primera en apelación por motivación incompleta de la pena.</p>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MÓDULO 2 -->
+    <!-- ===================================================== -->
+    <h2 id="mod-2">MÓDULO 2: Determinación Cualitativa de la Pena</h2>
+
+    <h3 id="sub-2-1">Submódulo 2.1: Clases de penas en el ordenamiento penal</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Cuando un juez entra a la etapa de determinación cualitativa, no inventa castigos ni improvisa sanciones; abre la "caja de herramientas" que la ley pone a su disposición y escoge exactamente el tipo de pena que el legislador asignó para ese delito. Nuestro sistema penal entiende que no todo delito merece encerrar a alguien entre cuatro paredes: dependiendo de qué bien jurídico se afectó y de la gravedad del hecho, el Estado puede atacar la libertad ambulatoria del condenado, su permanencia en el territorio, su bolsillo o el ejercicio de ciertos derechos y cargos.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • El Taller de un Mecánico</span>
+      <p>Piénsalo como el taller de un mecánico frente a distintos tipos de averías. El mecánico no usa un mazo pesado para arreglar un reloj suizo ni un destornillador de precisión para enderezar el chasis de un camión: tiene cuatro cajones bien diferenciados según la naturaleza del problema. Si necesita inmovilizar por completo el vehículo, usa el elevador hidráulico (<strong>privativa de libertad</strong>); si necesita sacarlo de circulación de una zona específica, usa la grúa de traslado (<strong>restrictiva de libertad</strong>); si la falla requiere restringir ciertas funciones sin detener el motor por completo, usa los bloqueadores mecánicos (<strong>limitativa de derechos</strong>); y si el ajuste se resuelve afectando el presupuesto de mantenimiento, aplica el cobro directo (<strong>multa</strong>).</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>Dentro de la etapa de determinación cualitativa de la pena, el material identifica las cuatro clases de penas que estructuran la respuesta punitiva en nuestro ordenamiento jurídico (Diap. 4):</p>
+
+    <div class="box box-def">
+      <span class="box-label">Catálogo Legal de Clases de Penas (Diap. 4 • Art. 28 CP)</span>
+      <ul>
+        <li><strong>Pena privativa de libertad:</strong> Es la sanción que restringe de manera directa la libertad ambulatoria del condenado mediante su internamiento en un establecimiento penitenciario, pudiendo ser temporal o de cadena perpetua según el tipo penal.</li>
+        <li><strong>Pena restrictiva de libertad:</strong> Es aquella sanción que, sin implicar reclusión carcelaria ordinaria, limita la libertad de tránsito o permanencia en el territorio nacional (como la expulsión del país tratándose de extranjeros tras cumplir la pena privativa de libertad o recibir un beneficio).</li>
+        <li><strong>Pena limitativa de derechos:</strong> Es la sanción que recae sobre determinados derechos civiles, políticos, profesionales o sobre el tiempo libre del condenado sin privarlo de su libertad ambulatoria (comprende la prestación de servicios a la comunidad, la limitación de días libres y la inhabilitación).</li>
+        <li><strong>Pena de multa:</strong> Es la sanción de carácter pecuniario que obliga al condenado a pagar al Estado una suma de dinero calculada en función de días-multa, afectando directamente su patrimonio (Diap. 4).</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Principio de Legalidad de las Penas</span>
+      <p>Este catálogo de cuatro clases de penas proviene literalmente del <strong>artículo 28 del Código Penal peruano</strong>, que consagra el principio de legalidad de las penas (<em>nulla poena sine lege</em>). En la práctica judicial, estas clases pueden aparecer en los tipos penales de tres formas: como <strong>penas únicas</strong> (solo privativa de libertad, como en el robo), como <strong>penas conjuntas o copulativas</strong> (privativa de libertad más multa e inhabilitación, muy común en delitos contra la administración pública o tráfico ilícito de drogas), o como <strong>penas alternativas</strong> (el juez elige entre privativa de libertad o prestación de servicios a la comunidad, como ocurre en ciertos delitos culposos o de bagatela).</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que un ciudadano extranjero es condenado por el delito de tráfico ilícito de drogas en su modalidad básica, cuya norma penal conmina conjuntamente pena privativa de libertad, días-multa, inhabilitación y, tratándose de extranjeros, la expulsión del país una vez cumplida la condena.</p>
+    <p>¿Cómo ordena el Juzgado Penal Colegiado su determinación cualitativa antes de hacer cualquier cálculo numérico?</p>
+    <ol>
+      <li>Identifica que no basta con fijar años de cárcel, porque el tipo penal exige aplicar simultáneamente las cuatro clases de penas del catálogo.</li>
+      <li>Selecciona la <strong>pena privativa de libertad</strong> como sanción principal de reclusión.</li>
+      <li>Añade la <strong>pena de multa</strong> para golpear el patrimonio ilícito del agente mediante días-multa.</li>
+      <li>Incorpora la <strong>pena limitativa de derechos (inhabilitación)</strong> para impedirle ejercer determinadas actividades o cargos.</li>
+      <li>Finalmente, dispone la <strong>pena restrictiva de libertad (expulsión del país)</strong> que se ejecutará inmediatamente después de que cumpla su tiempo de internamiento.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <div class="box box-alerta">
+      <span class="box-label">Cáscaras de Plátano en Audiencia</span>
+      <p>Una cáscara de plátano clásica en audiencias y exámenes es confundir la <strong>"pena privativa de libertad"</strong> con la <strong>"pena restrictiva de libertad"</strong> o pensar que la <strong>"pena de multa"</strong> es lo mismo que la <strong>"reparación civil"</strong>.</p>
+    </div>
+    <p>Primero: la <strong>pena privativa de libertad</strong> encierra al sujeto en un penal, mientras que la <strong>pena restrictiva de libertad</strong> (hoy reducida en el Perú prácticamente a la expulsión de extranjeros del territorio nacional tras la derogación del expatriamiento para nacionales) no lo encierra en una celda, sino que lo saca del país y le prohíbe regresar. Segundo: la <strong>pena de multa</strong> es una verdadera pena (se determina cualitativa y cuantitativamente en la sentencia, se mide en días-multa según los ingresos del reo y va a favor del Estado), mientras que la <strong>reparación civil</strong> tiene naturaleza civil/indemnizatoria, busca resarcir el daño causado a la víctima y no forma parte del catálogo de penas.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clase de Pena</th>
+            <th>Bien jurídico o esfera afectada</th>
+            <th>Manifestación principal</th>
+            <th>Diferencia clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Privativa de libertad</strong></td>
+            <td>Libertad ambulatoria total.</td>
+            <td>Internamiento en establecimiento penitenciario (temporal o cadena perpetua).</td>
+            <td>Implica encierro físico efectivo o suspendido.</td>
+          </tr>
+          <tr>
+            <td><strong>Restrictiva de libertad</strong></td>
+            <td>Libertad de residencia y tránsito en el país.</td>
+            <td>Expulsión del territorio nacional (aplicable a extranjeros).</td>
+            <td>No encierra en prisión; prohíbe permanecer en el país.</td>
+          </tr>
+          <tr>
+            <td><strong>Limitativa de derechos</strong></td>
+            <td>Derechos cívicos, laborales o tiempo libre.</td>
+            <td>Prestación de servicios a la comunidad, limitación de días libres e inhabilitación.</td>
+            <td>Restringe facultades específicas sin reclusión carcelaria.</td>
+          </tr>
+          <tr>
+            <td><strong>Multa</strong></td>
+            <td>Patrimonio económico del condenado.</td>
+            <td>Pago al Estado calculado en días-multa.</td>
+            <td>Es sanción penal estatal, distinta a la reparación civil para la víctima.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Caso de Validación)</h4>
+    <p><strong>Supuesto planteado:</strong> En una audiencia de juicio oral por un delito que contempla penas conjuntas, el fiscal solicita que se imponga al acusado: <em>"6 años de cárcel, 180 días-multa, 3 años de inhabilitación para ejercer cargo público y S/ 10,000 soles de reparación civil"</em>. El abogado defensor objeta diciendo que el fiscal está pidiendo cuatro clases de penas distintas: privativa de libertad, multa, limitativa de derechos y reparación civil.</p>
+    <p><strong>Diagnóstico técnico:</strong> El abogado defensor falla al incluir la <strong>reparación civil</strong> dentro del catálogo de penas del ordenamiento penal, pues esta tiene naturaleza civil/indemnizatoria a favor de la víctima. El fiscal realmente está pidiendo <strong>tres clases de penas</strong> (privativa de libertad, multa y limitativa de derechos).</p>
+
+    <!-- ===================================================== -->
+    <!-- MÓDULO 3 -->
+    <!-- ===================================================== -->
+    <h2 id="mod-3">MÓDULO 3: Criterios y Principios del Acuerdo Plenario 001-2023 (Agravantes Específicas)</h2>
+
+    <h3 id="sub-3-1">Submódulo 3.1: Principios de culpabilidad, lesividad y prohibición de doble valoración (FJ. 18)</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Cuando un juez se sienta a calcular cuántos años de cárcel va a poner, no puede dejarse llevar por la cólera social, por lo que dicen los noticieros ni por caprichos personales. El Derecho Penal le pone tres "candados constitucionales" para que la pena sea justa y racional:</p>
+    <ol>
+      <li>Primero, el castigo debe medir tu nivel real de culpa interna (no es lo mismo actuar con intención fría que por un descuido).</li>
+      <li>Segundo, el castigo debe ser proporcional al tamaño real del daño causado (no es lo mismo un empujón leve que dejar a alguien inválido).</li>
+      <li>Tercero, el juez tiene prohibido cobrarte dos veces por la misma factura: si un hecho o característica ya fue usado por la ley para crear el delito o para convertirlo en agravado, el juez no puede volver a usarlo después para subirte más la pena.</li>
+    </ol>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • El Menú Ejecutivo con Bebida Incluida</span>
+      <p>Piénsalo como el cobro en un restaurante. Si pides un <em>"Menú Ejecutivo con bebida incluida"</em> a S/ 20, el cajero no puede cobrarte S/ 20 por el menú y aparte sumarte S/ 5 por la gaseosa que ya venía dentro del combo. Eso sería un doble cobro ilegal. En Derecho Penal, si el delito de robo ya incluye por definición el uso de violencia o amenaza, el juez no puede decir: <em>"Te condeno por robo y además te subo dos años más porque usaste violencia"</em>. Esa violencia ya venía incluida en el precio base del delito.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El material recoge el <strong>Fundamento Jurídico 18 del Acuerdo Plenario N.° 001-2023/CIJ-112</strong>, estableciendo las notas esenciales que rigen la determinación judicial de la pena en delitos con agravantes específicas (Diap. 5):</p>
+
+    <div class="box box-def">
+      <span class="box-label">Candados Principistas • FJ. 18 del Acuerdo Plenario 001-2023 (Diap. 5)</span>
+      <ul>
+        <li><strong>Principio de culpabilidad (Art. VII del Título Preliminar del Código Penal):</strong> Exige que la sanción penal sea estrictamente equivalente al grado de responsabilidad incurrida por el agente, diferenciando si la conducta fue cometida a título doloso o culposo.</li>
+        <li><strong>Principio de lesividad (Art. VIII del Título Preliminar del Código Penal):</strong> Exige que la magnitud de la pena guarde estricta proporcionalidad con la entidad del daño o lesión causada al bien jurídico protegido.</li>
+        <li><strong>Principio de prohibición de doble valoración (o principio de inherencia):</strong> Establece que los presupuestos de culpabilidad y lesividad —así como cualquier circunstancia fáctica— no pueden ser valorados nuevamente por el juez para agravar la pena si ya están incluidos como elementos típicos o circunstancias específicas del delito del que se trate (Diap. 5).</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Art. 46, Numeral 2 CP</span>
+      <p>En nuestra legislación penal, este principio de inherencia o prohibición de doble valoración tiene además un respaldo expreso en el <strong>artículo 46, numeral 2, primer párrafo, del Código Penal</strong>, que señala que las circunstancias agravantes genéricas solo se aplican <em>"siempre que no estén previstas específicamente para sancionar el delito y no sean elementos constitutivos del hecho punible"</em>. En la doctrina (como enseña Mir Puig y Villavicencio Terreros), este principio es una proyección directa del <em>ne bis in idem</em> material en el ámbito de la medición de la pena.</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que un fiscal acusa a un sujeto por el delito de <strong>robo agravado</strong> por cometerse durante la noche y a mano armada (<strong>Art. 189, primer párrafo, numerales 2 y 3 del Código Penal</strong>), cuya pena abstracta va de 12 a 20 años. Al momento de pedir la pena concreta en juicio oral, el fiscal argumenta: <em>"Señor Juez, solicito que se incremente aún más la pena porque el acusado empleó violencia física contra la víctima para quitarle la mochila y además actuó en horas de la noche aprovechando la oscuridad"</em>.</p>
+    <p>¿Cómo razona el juez aplicando el <strong>Fundamento Jurídico 18 del Acuerdo Plenario 001-2023</strong>?</p>
+    <ol>
+      <li><strong>Controla la violencia física:</strong> Verifica que el empleo de violencia o amenaza ya es un elemento constitutivo inherente al tipo base de robo (Art. 188 CP). Si volviera a usar esa violencia para aumentar la pena dentro del marco del robo agravado, violaría el principio de prohibición de doble valoración (inherencia).</li>
+      <li><strong>Controla la nocturnidad:</strong> Verifica que "durante la noche" ya es una de las circunstancias agravantes específicas que elevó la pena del tipo base (3 a 8 años) al marco del robo agravado (12 a 20 años). No puede volver a contarla como un factor extra de agravación.</li>
+      <li><strong>Aplica lesividad y culpabilidad:</strong> Para graduar la pena dentro del nuevo espacio punitivo resultante, el juez únicamente mide la intensidad real del daño (lesividad) y el grado de reproche personal (culpabilidad) que no hayan sido ya agotados por la descripción legal del tipo.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <p>La cáscara de plátano más frecuente en las salas penales ocurre cuando los jueces o fiscales confunden <strong>"doble valoración prohibida"</strong> con <strong>"medición de la intensidad del elemento típico"</strong>. ¿Cuál es la frontera exacta? El juez no puede usar la mera existencia de la violencia en un robo para agravar la pena (porque sin violencia no habría robo); pero sí puede valorar el grado o intensidad extraordinaria de esa violencia (por ejemplo, si fue un empujón mínimo frente a una golpiza brutal que no llegó a configurar la agravante autónoma de lesiones) bajo el principio de lesividad. La grieta surge cuando las sentencias no distinguen entre la existencia del elemento (prohibida por inherencia) y su intensidad concreta (permitida por lesividad).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Principio (FJ. 18 AP 001-2023)</th>
+            <th>Base Normativa (Título Preliminar CP)</th>
+            <th>Mandato al Juez</th>
+            <th>Error típico en audiencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Principio de Culpabilidad</strong></td>
+            <td>Artículo VII TP del CP.</td>
+            <td>Ajustar la pena al grado de responsabilidad subjetiva (dolo o culpa) y reproche personal.</td>
+            <td>Imponer penas máximas por responsabilidad objetiva (solo por el resultado) sin medir el reproche.</td>
+          </tr>
+          <tr>
+            <td><strong>Principio de Lesividad</strong></td>
+            <td>Artículo VIII TP del CP.</td>
+            <td>Hacer la pena proporcional a la magnitud real del daño causado al bien jurídico.</td>
+            <td>Aplicar la misma cuantía de pena a un daño insignificante y a uno devastador.</td>
+          </tr>
+          <tr>
+            <td><strong>Prohibición de Doble Valoración (Inherencia)</strong></td>
+            <td>Derivado de Arts. VII y VIII TP (FJ. 18).</td>
+            <td>Prohibido volver a usar un elemento típico o agravante específica para seguir subiendo la pena.</td>
+            <td>Agravar la pena del robo alegando "uso de violencia" o "ánimo de lucro" (ya incluidos en el tipo).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Caso de Validación)</h4>
+    <p><strong>Supuesto planteado:</strong> En un juicio por el delito de homicidio simple (Art. 106 CP: <em>"El que mata a otro..."</em>), el juez fundamenta el aumento de la pena concreta escribiendo en su sentencia: <em>"Corresponde incrementar la sanción por encima del mínimo legal porque el acusado actuó con intención de matar (dolo) y provocó la pérdida irreparable de una vida humana (muerte de la víctima)"</em>.</p>
+    <p><strong>Diagnóstico técnico:</strong> El juez vulnera el <strong>principio de prohibición de doble valoración (inherencia)</strong>, porque tanto el dolo de matar como el resultado muerte de la víctima ya son los elementos constitutivos básicos del tipo penal de homicidio simple del Art. 106 CP.</p>
+
+    <h3 id="sub-3-2">Submódulo 3.2: Alcance del principio de humanidad en la dosificación penal (FJ. 20)</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>En las audiencias penales, cuando un abogado defensor se queda sin argumentos técnicos para rebajar una condena severa (como los 12 años mínimos del robo agravado), suele recurrir al discurso emocional: <em>"Señor Juez, 12 años destruyen la vida de un joven, las cárceles son inhumanas, aplique el principio de humanidad y baje la pena a 6 años"</em>. La Corte Suprema puso un freno definitivo a esa práctica: la compasión o el principio de humanidad no es una varita mágica para que el juez perfore el piso mínimo que fijó la ley. Ese principio sirve para diseñar leyes sin torturas y para que en la cárcel traten al interno con dignidad, pero no autoriza al juez a reescribir el Código Penal cuando está sumando años.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • El Puente y el Peaje</span>
+      <p>Piénsalo como el diseño y el uso de un puente. El ingeniero que diseña el puente (el <strong>legislador</strong>) y la policía de tránsito que controla el paso (el <strong>ejecutor penitenciario</strong>) deben asegurarse de que el puente sea seguro y no destruya los vehículos (<strong>principio de humanidad</strong>). Pero el peaje que cobra la tarifa establecida (el <strong>juez al dosificar la pena</strong>) no puede decir: <em>"Como el camino es duro, te cobro la mitad de la tarifa mínima legal"</em>. Cada rol tiene sus límites estrictos.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El documento desarrolla el <strong>Fundamento Jurídico 20 del Acuerdo Plenario N.° 001-2023/CIJ-112</strong>, delimitando con exactitud el ámbito de aplicación del principio de humanidad frente a la determinación cuantitativa de la sanción:</p>
+
+    <div class="box box-def">
+      <span class="box-label">Reglas Vinculantes • FJ. 20 del Acuerdo Plenario 001-2023 (Diap. 5)</span>
+      <ul>
+        <li><strong>Definición y eje central:</strong> El principio de humanidad (o principio de proscripción de la crueldad) constituye el eje central de la ejecución penal.</li>
+        <li><strong>Destinatarios legítimos (baremo dual):</strong> Opera como un parámetro o baremo vinculante tanto para el <strong>legislador</strong> (al momento de crear tipos penales y conminar penas abstractas sin crueldad) como para el <strong>ejecutor de las penas ya impuestas</strong> (administración penitenciaria y juez de ejecución durante el cumplimiento de la condena).</li>
+        <li><strong>Prohibición como criterio dosificador:</strong> Este principio <strong>no resulta aplicable como criterio legal dosificador</strong> para precipitar o reducir la pena concreta por debajo del límite mínimo que legalmente corresponde al delito (Diap. 5).</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Requisitos para Perforar el Mínimo Legal</span>
+      <p>Este criterio reafirma la línea jurisprudencial de la Corte Suprema del Perú (como el <strong>Recurso de Nulidad N.° 1434-2019/Lima Norte</strong> y el <strong>Acuerdo Plenario N.° 4-2009/CJ-116</strong>), que establece que el juez penal está sometido al principio de legalidad (<strong>Art. II del Título Preliminar del CP</strong>). Para perforar el mínimo legal de la pena abstracta no basta invocar principios generales de humanidad o proporcionalidad abstracta; se requiere obligatoriamente la concurrencia de una <strong>causal de disminución de punibilidad</strong> prevista expresamente en la ley (como tentativa, responsabilidad restringida por edad, error de prohibición vencible o complicidad secundaria) o una <strong>regla de reducción por bonificación procesal</strong> (como confesión sincera, terminación anticipada o conclusión anticipada del juicio oral).</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que un joven de 23 años (sin responsabilidad restringida por edad) es hallado culpable de robo agravado en inmueble habitado (<strong>Art. 189, primer párrafo, numeral 1 del Código Penal</strong>), delito cuya pena abstracta mínima es de 12 años. No hubo tentativa, no hubo confesión sincera ni se acogió a conclusión anticipada. En los alegatos finales, su abogado solicita al Juzgado Penal Colegiado que imponga 8 años de cárcel, invocando el principio de humanidad y proscripción de la crueldad porque 12 años resulta una sanción desproporcionada para un primerizo.</p>
+    <p>¿Cómo razona el colegiado aplicando el <strong>Fundamento Jurídico 20 del Acuerdo Plenario 001-2023</strong>?</p>
+    <ol>
+      <li><strong>Identifica la etapa procesal:</strong> Advierte que se encuentra en la fase de determinación judicial de la pena (dosificación cuantitativa), no en fase de ejecución penitenciaria ni realizando control constitucional legislativo.</li>
+      <li><strong>Descarta el principio de humanidad como rebaja aritmética:</strong> Señala expresamente en su sentencia que el principio de proscripción de la crueldad es un baremo para el legislador y para el ejecutor de penas ya impuestas, pero no es una herramienta legal de dosimetría que autorice al juez a perforar el piso mínimo de 12 años.</li>
+      <li><strong>Fija la pena dentro del marco legal:</strong> Al no existir ninguna causal legal de disminución de punibilidad ni bonificación procesal, parte obligatoriamente desde el mínimo legal de 12 años.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <p>Aquí está uno de los debates más intensos de la dogmática penal peruana actual (la grieta entre el legalismo estricto de la Corte Suprema y el control difuso de proporcionalidad/humanidad que aplicaban algunos jueces inferiores). Antes del Acuerdo Plenario 001-2023, muchos jueces aplicaban el "control difuso" o invocaban directamente los principios de humanidad y proporcionalidad (Arts. VIII y IX del Título Preliminar) para imponer penas de 6 u 8 años en robos agravados consumados sin atenuantes legales, argumentando que 12 años era una pena cruel. Con el <strong>FJ. 20</strong>, la Corte Suprema cerró esa válvula: si un juez quiere bajar del mínimo legal usando únicamente el principio de humanidad, su sentencia será revocada o declarada nula en segunda instancia o casación.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Uso correcto del Principio de Humanidad (FJ. 20)</th>
+            <th>Uso prohibido (Cáscara de plátano en audiencia)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ámbito de acción</strong></td>
+            <td>Creación de leyes (Legislador) y cumplimiento carcelario (Ejecutor penal).</td>
+            <td>Cálculo matemático de años de condena en sentencia (Dosificación).</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto jurídico</strong></td>
+            <td>Prohibir penas torturantes, tratos degradantes o condiciones carcelarias inhumanas.</td>
+            <td>Perforar o bajar la pena por debajo del extremo mínimo legal fijado en el tipo penal.</td>
+          </tr>
+          <tr>
+            <td><strong>Validez en Sala Suprema</strong></td>
+            <td>Plenamente válido y exigible constitucionalmente.</td>
+            <td>Inválido: constituye infracción del principio de legalidad penal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Caso de Validación)</h4>
+    <p><strong>Supuesto planteado:</strong> Un juez penal de primera instancia dicta una sentencia condenatoria por un delito cuya pena mínima legal es de 12 años, y decide imponer 9 años de pena privativa de libertad escribiendo en su fallo: <em>"Si bien no concurre ninguna atenuante legal ni beneficio procesal, este juzgado reduce la pena por debajo del mínimo legal en estricto cumplimiento del principio de humanidad y proscripción de la crueldad"</em>.</p>
+    <p><strong>Diagnóstico técnico:</strong> Conforme al <strong>FJ. 20</strong>, los dos únicos destinatarios para los que sí sirve como baremo el principio de humanidad son el <strong>legislador</strong> (al conminar las penas) y el <strong>ejecutor de las penas ya impuestas</strong> (administración penitenciaria y juez de ejecución), resultando incorrecta e ilegal la decisión de usarlo como criterio dosificador para perforar el mínimo legal.</p>
+
+    <h3 id="sub-3-3">Submódulo 3.3: Aplicación excepcional del mínimo legal por insignificancia o circunstancias del art. 45 CP (FJ. 26)</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Ya vimos en el submódulo anterior que el <strong>principio de humanidad no sirve para perforar el mínimo legal</strong>. Ahora la Corte Suprema responde la pregunta clave del litigante: en un delito con agravantes específicas (como el robo agravado, cuya escala parte de <strong>12 años</strong> y sube escalón por escalón por cada agravante que concurra), <strong>¿cuándo puede el juez quedarse en el piso exacto del mínimo legal (12 años) en lugar de subir la pena?</strong> El <strong>Fundamento Jurídico 26 del Acuerdo Plenario 001-2023</strong> abre dos llaves excepcionales para anclar la pena en ese mínimo conminado: la primera ocurre cuando solo hay <em>una</em> agravante específica y la violencia o amenaza fue casi nula (insignificante); la segunda ocurre cuando el procesado sufrió graves carencias sociales o actuó condicionado por su cultura o costumbres (<strong>artículo 45, incisos 1 y 2 del Código Penal</strong>).</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • La Báscula Industrial</span>
+      <p>Piénsalo como el marcador de una <strong>báscula industrial</strong> diseñada para pesar camiones. Normalmente, cuando entra un caso con agravantes específicas, la báscula arranca en el peso base (<strong>12 años</strong>) y cada circunstancia adicional va empujando la aguja hacia arriba. Sin embargo, si sube un caso donde la única circunstancia adicional apenas tiene peso real (un empujón mínimo casi imperceptible) o donde el sujeto carga sobre sus hombros una vulnerabilidad social o cultural extrema, la Corte Suprema le dice al operador de la báscula: <em>"Frena la aguja y déjala clavada exactamente en el punto de partida (el mínimo legal), pero deja constancia escrita y motivada de por qué lo haces"</em>.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El documento recoge las dos reglas excepcionales establecidas en el <strong>Fundamento Jurídico 26 del Acuerdo Plenario N.° 001-2023/CIJ-112</strong> que facultan al órgano jurisdiccional a imponer el extremo mínimo legal de la pena conminada en delitos con agravantes específicas (Diap. 5):</p>
+
+    <div class="box box-def">
+      <span class="box-label">Doctrina Legal • FJ. 26 del Acuerdo Plenario 001-2023 (Diap. 5)</span>
+      <ul>
+        <li><strong>Primer supuesto excepcional (única agravante específica con violencia o amenaza insignificante):</strong> El juez podrá decidir la aplicación del mínimo legal de la pena conminada siempre que, en el caso <em>sub iudice</em>, concurra <strong>solo una circunstancia agravante específica</strong> de aquellas reguladas en el tipo penal y, simultáneamente, el órgano jurisdiccional estime que la <strong>violencia o amenaza ejercidas contra la víctima fuesen insignificantes</strong>.</li>
+        <li><strong>Segundo supuesto excepcional (presupuestos de los incisos 1 y 2 del artículo 45 del Código Penal):</strong> Cuando en el caso <em>sub iudice</em> el juez advierta que concurren situaciones excepcionales compatibles con los presupuestos de fundamentación y determinación de la pena previstos en el <strong>artículo 45 del Código Penal</strong> —específicamente el <strong>inciso 1</strong> (<em>carencias sociales que hubiese sufrido el agente</em>) y el <strong>inciso 2</strong> (<em>cultura y costumbres del procesado</em>)—, podrá imponer al condenado el mínimo legal de la pena conminada, cumpliendo con la exigencia obligatoria de realizar una <strong>especificación explícita y razonada de los motivos de su decisión</strong> (Diap. 5).</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario</span>
+      <p>Este <strong>Fundamento Jurídico 26</strong> funciona como una cláusula de escape dentro del rígido sistema escalonado del Acuerdo Plenario 001-2023. Mientras que la regla general del sistema escalonado obliga a sumar un valor fijo por cada agravante específica que concurra (elevando automáticamente la pena por encima del mínimo legal), el FJ. 26 permite neutralizar ese incremento y fijar exactamente el <strong>extremo mínimo</strong> del marco abstracto (por ejemplo, <strong>12 años</strong> en el primer párrafo del Art. 189 CP), pero <strong>no autoriza a perforar o bajar por debajo de ese mínimo legal</strong> (salvo que además concurra una causal legal de disminución de punibilidad como tentativa o responsabilidad restringida).</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que un sujeto de 28 años, sin antecedentes, es procesado por <strong>robo agravado en grado consumado</strong> porque a las 11:30 de la noche (<em>única agravante específica: durante la noche</em>, <strong>Art. 189, primer párrafo, numeral 2 CP</strong>) interceptó a un transeúnte y, mediante un leve empujón en el hombro que no causó lesión ni caída, le arrebató el teléfono celular. No hubo armas, ni cómplices, ni otras agravantes.</p>
+    <p>¿Cómo razona y resuelve el Juzgado Penal Colegiado aplicando el <strong>Fundamento Jurídico 26 del Acuerdo Plenario 001-2023</strong>?</p>
+    <ol>
+      <li><strong>Verifica el requisito cuantitativo de agravantes:</strong> Constata que en el caso concreto <strong>concurre una sola circunstancia agravante específica</strong> (la nocturnidad), descartando la pluralidad de agravantes.</li>
+      <li><strong>Evalúa la entidad de la violencia o amenaza:</strong> Analiza la dinámica del hecho y determina que el leve empujón en el hombro constituyó una <strong>violencia insignificante</strong> frente al estándar ordinario del delito de robo.</li>
+      <li><strong>Aplica la regla del FJ. 26:</strong> En lugar de sumar el valor aritmético de la agravante "durante la noche" por encima de los 12 años, el colegiado motiva explícitamente ambos requisitos en la sentencia y fija la pena concreta exactamente en el <strong>mínimo legal de la pena conminada (12 años)</strong>.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <div class="box box-alerta">
+      <span class="box-label">Advertencia Crítica en Audiencia</span>
+      <p>La cáscara de plátano más peligrosa en audiencias de juicio oral al invocar el <strong>FJ. 26</strong> es <strong>confundir "aplicar el mínimo legal" con "perforar el mínimo legal"</strong>, o intentar invocar la violencia insignificante cuando concurren <strong>dos o más agravantes específicas</strong>.</p>
+    </div>
+    <p>Fíjate en la trampa: si en el caso anterior el sujeto empujó levemente a la víctima <em>de noche</em> <strong>y</strong> <em>en concurso de dos personas</em>, ya concurren <strong>dos</strong> agravantes específicas; ahí queda bloqueado automáticamente el primer supuesto del FJ. 26 porque la norma exige que concurra <strong>solo una</strong> circunstancia agravante específica. Por otro lado, si el abogado invoca el <strong>artículo 45, incisos 1 o 2</strong> (carencias sociales o cultura y costumbres), no basta mencionarlo de palabra en el alegato: el FJ. 26 exige al juez una <strong>especificación explícita y razonada</strong>, lo que obliga al litigante a probar en juicio esas carencias sociales o patrones culturales.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supuesto del FJ. 26 (AP 001-2023)</th>
+            <th>Requisitos copulativos exigidos</th>
+            <th>Efecto jurídico en la pena</th>
+            <th>Límite infranqueable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vía 1: Insignificancia de violencia o amenaza</strong></td>
+            <td>1) Concurrencia de <strong>una sola</strong> agravante específica; <strong>y</strong> 2) Violencia o amenaza <strong>insignificantes</strong>.</td>
+            <td>Permite imponer el <strong>mínimo legal</strong> de la pena conminada.</td>
+            <td>No procede si concurren 2 o más agravantes específicas.</td>
+          </tr>
+          <tr>
+            <td><strong>Vía 2: Presupuestos del Art. 45 CP</strong></td>
+            <td>Concurrencia de situaciones excepcionales del <strong>Art. 45.1</strong> (<em>carencias sociales</em>) o <strong>Art. 45.2</strong> (<em>cultura y costumbres</em>) + <strong>motivación explícita y razonada</strong>.</td>
+            <td>Permite imponer el <strong>mínimo legal</strong> de la pena conminada.</td>
+            <td>No permite bajar <em>por debajo</em> del mínimo legal por sí solo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático (Resolución Validada)</h4>
+    <p><strong>Supuesto planteado:</strong> En un juicio oral por robo agravado consumado (cuya pena mínima legal conminada es de 12 años), el abogado defensor solicita al colegiado aplicar el <strong>Fundamento Jurídico 26 del Acuerdo Plenario 001-2023</strong> bajo el argumento de que <em>"la violencia ejercida contra la víctima fue mínima (un simple jalón de mochila)"</em>. Sin embargo, en los hechos probados quedó acreditado que el acusado cometió el robo <strong>durante la noche</strong> (agravante 1) y <strong>a bordo de un vehículo de transporte público</strong> (agravante 2). Además, el abogado pide que por esa violencia insignificante el juez imponga <strong>9 años</strong> de cárcel (por debajo de los 12 años).</p>
+
+    <div class="box box-ok">
+      <span class="box-label">Validación de los Dos Errores Técnicos</span>
+      <ol>
+        <li><strong>Primer error (ignoró la pluralidad de agravantes):</strong> El FJ. 26 exige como condición indispensable que concurra <strong>solo una circunstancia agravante específica</strong>. Como en este caso concurrieron <strong>dos</strong> (<em>durante la noche</em> y <em>en vehículo de transporte público</em>), el supuesto de violencia insignificante queda automáticamente bloqueado.</li>
+        <li><strong>Segundo error ("taladrar el piso"):</strong> El FJ. 26 únicamente autoriza al juez a fijar el <strong>mínimo legal de la pena conminada (12 años)</strong>, jamás a perforar o reducir la pena por debajo de ese extremo mínimo (9 años).</li>
+      </ol>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MÓDULO 4 -->
+    <!-- ===================================================== -->
+    <h2 id="mod-4">MÓDULO 4: Determinación Cuantitativa y Sistemas de Dosimetría Penal</h2>
+
+    <h3 id="sub-4-1">Submódulo 4.1: Fases de la determinación cuantitativa y mecanismos de simplificación procesal</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Ya elegiste qué clase de pena vas a imponer (determinación cualitativa); ahora toca sacar la calculadora y ponerle un número exacto en años, meses y días. Pero calcular una pena no es hacer una sola suma desordenada: es una línea de ensamblaje con pasos secuenciales estrictos. Primero mides el espacio total que te da la ley, luego eliges el método matemático correcto según el delito (tercios o escalones), después ubicas la pena concreta pesando agravantes y atenuantes, y al final de toda la operación aplicas los "descuentos" si el acusado colaboró con la justicia mediante salidas rápidas del proceso.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • La Tienda y el Cupón de Descuento</span>
+      <p>Piénsalo como comprar un producto en una tienda con cupón de descuento. Primero verificas el <strong>precio base</strong> de etiqueta (extensión de la pena). Segundo, ves si tiene recargos por extras o rebajas por condiciones especiales (<strong>dosimetría penal</strong> mediante tercios o sistema escalonado). Con eso obtienes el <strong>subtotal real</strong> a pagar. Recién al final, en la caja registradora, pasas tu <strong>cupón promocional</strong> para que te descuenten un porcentaje del monto final (<strong>descuentos por mecanismos de simplificación procesal</strong>). Si aplicas el cupón antes de sumar los recargos, toda la factura sale mal.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El documento estructura la <strong>determinación cuantitativa de la pena</strong> como un proceso ordenado de <strong>dosimetría penal</strong> que integra cuatro operaciones técnicas fundamentales (Diap. 6):</p>
+
+    <div class="flow-steps">
+      <div class="flow-item">
+        <span class="flow-num">Fase 1</span>
+        <div class="flow-title">Extensión de la pena</div>
+        <p class="flow-desc">Delimitar el marco cuantitativo abstracto previsto por la norma penal (extremo mínimo y extremo máximo conminado).</p>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num">Fase 2</span>
+        <div class="flow-title">Estimación de agravantes</div>
+        <p class="flow-desc">Identificar y valorar circunstancias modificativas genéricas (cualquier delito) o agravantes específicas del tipo penal.</p>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num">Fase 3</span>
+        <div class="flow-title">Sistema escalonado y tercios</div>
+        <p class="flow-desc">Ejecutar el método aritmético correspondiente (tercios para tipo base o autónomos; escalonado para agravantes específicas).</p>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num">Fase 4</span>
+        <div class="flow-title">Descuentos procesales</div>
+        <p class="flow-desc">Aplicar en la etapa final las reducciones punitivas porcentuales o fraccionarias por mecanismos de simplificación procesal.</p>
+      </div>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Bonificaciones Procesales (CPP)</span>
+      <p>En el proceso penal peruano (<strong>Acuerdo Plenario N.° 5-2008/CJ-116</strong> y <strong>Acuerdo Plenario N.° 1-2008/CJ-116</strong>), los mecanismos de simplificación procesal y bonificaciones procesales tienen reglas de reducción tasadas y se aplican siempre <em>después</em> de haber obtenido la pena concreta parcial:</p>
+      <ol>
+        <li><strong>Terminación anticipada (Art. 471 del CPP):</strong> Otorga un beneficio fijo de reducción de <strong>una sexta parte (1/6)</strong> de la pena concreta.</li>
+        <li><strong>Conclusión anticipada del juicio oral o conformidad procesal (Art. 372 del CPP):</strong> Permite una reducción de <strong>hasta una séptima parte (1/7)</strong> de la pena concreta.</li>
+        <li><strong>Confesión sincera (Art. 161 del CPP):</strong> Permite disminuir prudencialmente la pena hasta en <strong>una tercera parte (1/3)</strong> por debajo del mínimo legal (salvo exclusiones legales por flagrancia o delitos graves).</li>
+        <li><strong>Proceso inmediato (Art. 446 y ss. del CPP):</strong> Acelera el juzgamiento en casos de flagrancia o prueba evidente, donde el imputado suele articularse con la terminación anticipada para obtener la reducción respectiva.</li>
+      </ol>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado</h4>
+    <p>Imagina que asumes la defensa de un imputado en etapa intermedia que decide aceptar los cargos mediante <strong>terminación anticipada</strong> en un proceso por robo simple (cuya pena abstracta va de <strong>3 a 8 años</strong>). El fiscal propone partir de la pena concreta y aplicar el descuento de ley.</p>
+    <p>¿En qué orden estricto ejecutas la <strong>determinación cuantitativa</strong> frente al juez de investigación preparatoria?</p>
+    <ol>
+      <li><strong>Delimitas la extensión de la pena:</strong> Fijas el marco abstracto del tipo penal (3 años como mínimo y 8 años como máximo).</li>
+      <li><strong>Estimas las circunstancias y aplicas el sistema correspondiente:</strong> Como es un tipo base sin agravantes específicas, aplicas el <strong>sistema de tercios</strong>, verificas las circunstancias genéricas (por ejemplo, carencia de antecedentes) y determinas la pena concreta parcial dentro del tercio inferior (supongamos, <strong>3 años y 6 meses</strong>, equivalentes a <strong>42 meses</strong>).</li>
+      <li><strong>Aplicas el descuento por mecanismo de simplificación procesal al final:</strong> Recién sobre esa pena concreta de <strong>42 meses</strong> aplicas la reducción de <strong>1/6 por terminación anticipada</strong> (<strong>7 meses</strong> de descuento), obteniendo una pena final de <strong>35 meses (2 años y 11 meses)</strong>.</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <div class="box box-alerta">
+      <span class="box-label">Error Típico • Invertir el Orden de las Operaciones</span>
+      <p>La cáscara de plátano más frecuente en audiencias de terminación anticipada o conformidad procesal es <strong>invertir el orden de las operaciones</strong>: algunos abogados o fiscales aplican primero el descuento de 1/6 o 1/7 sobre el mínimo abstracto de la ley y recién después empiezan a sumar agravantes o discutir tercios. Ese error altera por completo el resultado matemático y viola la estructura de la dosimetría penal. El descuento por simplificación procesal es <strong>siempre el último paso</strong> de la calculadora judicial.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase de la Determinación Cuantitativa</th>
+            <th>Qué se hace exactamente</th>
+            <th>Momento en la calculadora</th>
+            <th>Error típico en audiencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Extensión de la pena</strong></td>
+            <td>Identificar el piso (mínimo) y techo (máximo) legal del delito.</td>
+            <td>Paso inicial (marco de referencia).</td>
+            <td>Tomar el marco de un párrafo equivocado del tipo penal.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Estimación de agravantes (genéricas / específicas)</strong></td>
+            <td>Detectar si hay agravantes comunes (Art. 46) o específicas del delito.</td>
+            <td>Paso previo a dividir el espacio punitivo.</td>
+            <td>Mezclar agravantes genéricas con específicas en el mismo cálculo.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Sistema escalonado y tercios</strong></td>
+            <td>Dividir el espacio punitivo en 3 tercios o en escalones según el tipo penal.</td>
+            <td>Paso central de medición cuantitativa.</td>
+            <td>Aplicar sistema de tercios a un delito con agravantes específicas.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Descuentos por simplificación procesal</strong></td>
+            <td>Restar la fracción de beneficio procesal (terminación o conclusión anticipada).</td>
+            <td><strong>Último paso</strong> (sobre la pena concreta).</td>
+            <td>Restar el beneficio antes de ubicar la pena concreta en su tercio o escalón.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático: Secuencia Obligatoria de Descuentos</h4>
+    <p><strong>Supuesto planteado:</strong> En una audiencia de aprobación de acuerdo de terminación anticipada, el fiscal explica su cálculo diciendo: <em>"Señor Juez, primero he restado el descuento por mecanismo de simplificación procesal al extremo mínimo de la ley, y sobre ese monto rebajado recién he pasado a evaluar las agravantes y aplicar el sistema de tercios"</em>.</p>
+
+    <div class="box box-ok">
+      <span class="box-label">Resolución Técnica</span>
+      <p>El orden metodológico del fiscal es incorrecto porque <strong>altera la secuencia lógica de la dosimetría penal</strong>. Si aplicas el descuento sobre el mínimo abstracto de la ley antes de medir la gravedad del delito, estás calculando un porcentaje sobre una cifra ficticia que aún no refleja las circunstancias reales del caso. La <strong>estimación de los descuentos por mecanismos de simplificación procesal</strong> debe aplicarse <strong>siempre al final de toda la operación cuantitativa</strong>:</p>
+      <ol>
+        <li>Primero delimitas la <strong>extensión de la pena</strong> (el marco legal mínimo y máximo).</li>
+        <li>Segundo, realizas la <strong>estimación de las agravantes</strong> y aplicas el <strong>sistema de tercios o el sistema escalonado</strong> para obtener la <strong>pena concreta</strong>.</li>
+        <li>Tercero, recién sobre esa <strong>pena concreta ya calculada</strong>, aplicas el <strong>descuento por mecanismos de simplificación procesal</strong> (como terminación anticipada o conclusión anticipada) para obtener la pena final.</li>
+      </ol>
+      <p><em>Frase para audiencia: Señor Juez, primero se mide el delito (pena concreta) y al final se premia la colaboración procesal (descuento); nunca al revés.</em></p>
+    </div>
+
+    <h4>6. Aclaración Aritmética: Cálculo de Fracciones de Descuento Procesal en Meses (1/6 de 42 meses)</h4>
+    <p><strong>1/6 ("un sexto") NO significa "6 meses"</strong>. Significa que vas a agarrar la pena concreta total (en meses) y la vas a <strong>dividir entre 6 partes iguales</strong>, para quedarte con <strong>una de esas 6 partes</strong> como descuento.</p>
+    <ol>
+      <li><strong>¿De dónde salieron los 42 meses?</strong> En nuestro ejemplo, la pena concreta fue <strong>3 años y 6 meses</strong>. Como cada año tiene 12 meses: <strong>(3 × 12) + 6 = 36 + 6 = 42 meses</strong>. <em>(Regla de oro de litigante: en dosimetría penal siempre convertimos todo a <strong>meses</strong> para no fallar en las divisiones).</em></li>
+      <li><strong>¿Cómo sacas 1/6 (un sexto) de 42 meses?</strong> Divides el total de meses entre 6: <strong>42 meses ÷ 6 = 7 meses</strong> <em>(porque 7 × 6 = 42)</em>. Por eso un sexto de 42 meses equivale exactamente a <strong>7 meses de descuento</strong> (solo sería 6 meses si la pena original hubiera sido de 36 meses, ya que 36 ÷ 6 = 6).</li>
+      <li><strong>¿Cómo sacas la pena final?</strong> Al total de 42 meses le restas los 7 meses de descuento: <strong>42 meses − 7 meses = 35 meses</strong>. Al volver a convertir esos 35 meses a años: 2 años = 24 meses; sobran 35 − 24 = 11 meses. Resultado final: <strong>2 años y 11 meses</strong>.</li>
+    </ol>
+
+    <div class="box box-clave">
+      <span class="box-label">Resumen Rápido para tu Calculadora Penal</span>
+      <ul>
+        <li><strong>1/6 de 36 meses (3 años)</strong> = 36 ÷ 6 = <strong>6 meses</strong> de descuento.</li>
+        <li><strong>1/6 de 42 meses (3 años y 6 meses)</strong> = 42 ÷ 6 = <strong>7 meses</strong> de descuento.</li>
+        <li><strong>1/6 de 60 meses (5 años)</strong> = 60 ÷ 6 = <strong>10 meses</strong> de descuento.</li>
+      </ul>
+    </div>
+
+    <h3 id="sub-4-2">Submódulo 4.2: Tipo penal base (Art. 188 CP) y cálculo mediante el Sistema de Tercios</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Cuando un delito no tiene circunstancias agravantes específicas en su texto (es decir, es un "tipo penal base" o "puro"), el juez no puede elegir un número al azar entre el mínimo y el máximo. La ley le exige dividir todo ese espacio de tiempo en <strong>tres cajones del mismo tamaño</strong> (tercio inferior, tercio intermedio y tercio superior). Dependiendo de qué cartas tenga el acusado en la mesa —si tiene solo puntos a favor (atenuantes genéricas), si tiene de ambos o ninguno, o si tiene solo puntos en contra (agravantes genéricas)— el juez entra a uno de esos tres cajones y recién ahí fija la pena exacta.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • La Regla de Madera</span>
+      <p>Piénsalo como una <strong>regla de madera</strong> que mide exactamente desde el punto de inicio (Pm) hasta el punto final (PM). Como quieres dividirla en tres secciones iguales con total precisión milimétrica, primero conviertes la distancia total a centímetros (en Derecho Penal, <strong>convertimos los años a meses</strong>) y la divides entre 3. El resultado (X) es el ancho exacto de cada cajón: pegas el primer tramo al mínimo legal y tienes el <strong>1er tercio</strong>; sumas otro tramo igual y tienes el <strong>2do tercio</strong>; y con el último tramo llegas hasta el máximo legal en el <strong>3er tercio</strong>.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El material presenta el modelo del <strong>tipo penal sin agravantes (tipo base)</strong> tomando como referencia el <strong>artículo 188 del Código Penal (Robo)</strong>, el cual sanciona con pena privativa de libertad <strong>no menor de tres ni mayor de ocho años</strong> a quien se apodera ilegítimamente de un bien mueble total o parcialmente ajeno empleando violencia o amenaza de peligro inminente (Diap. 7).</p>
+    <p>Para calcular la sanción dentro de este tipo base, el documento desarrolla la fórmula aritmética del <strong>Sistema de Tercios</strong> (Diap. 8 y Diap. 9):</p>
+
+    <div class="box box-def">
+      <span class="box-label">Fórmula del Sistema de Tercios (Diap. 8 y 9)</span>
+      <ul>
+        <li><strong>Pm</strong> = Pena mínima conminada ("pena no menor de [...]").</li>
+        <li><strong>PM</strong> = Pena máxima conminada ("pena no mayor de [...]").</li>
+        <li><strong>X</strong> = Extensión o amplitud de cada tercio expresada en meses.</li>
+      </ul>
+      <div class="formula-line">X = [ (PM − Pm) × 12 meses ] ÷ 3</div>
+      <ul>
+        <li><strong>1er tercio (tercio inferior):</strong> Desde Pm hasta (Pm + X).</li>
+        <li><strong>2do tercio (tercio intermedio):</strong> Desde (Pm + X) hasta (Pm + 2X).</li>
+        <li><strong>3er tercio (tercio superior):</strong> Desde (Pm + 2X) hasta PM.</li>
+      </ul>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Art. 45-A, Numeral 2 CP</span>
+      <p>Este sistema de tercios está regulado en el <strong>artículo 45-A, numeral 2, del Código Penal peruano</strong>, y determina en qué cajón debe ubicarse el juez según las circunstancias genéricas del artículo 46 CP:</p>
+      <ol>
+        <li><strong>Tercio inferior (1er tercio):</strong> Cuando no existan atenuantes ni agravantes genéricas, o cuando concurran <strong>únicamente circunstancias atenuantes</strong> (por ejemplo, carencia de antecedentes penales).</li>
+        <li><strong>Tercio intermedio (2do tercio):</strong> Cuando concurran <strong>simultáneamente circunstancias atenuantes y agravantes</strong> genéricas.</li>
+        <li><strong>Tercio superior (3er tercio):</strong> Cuando concurran <strong>únicamente circunstancias agravantes</strong> genéricas.</li>
+      </ol>
+    </div>
+
+    <h4>3. Grietas del Sistema y Cáscaras de Plátano (Nivel Experto)</h4>
+    <p>La cáscara de plátano número uno en litigación penal es <strong>aplicar el sistema de tercios a delitos que tienen circunstancias agravantes específicas</strong> (como el robo agravado del Art. 189 CP). El <strong>Acuerdo Plenario 001-2023 (FJ. 25)</strong> establece que el sistema de tercios <strong>solo</strong> se usa en delitos de <strong>tipo base</strong> (como el Art. 188 CP) o en <strong>supuestos agravados autónomos</strong> que no listan circunstancias agravantes específicas. Otro error aritmético clásico es olvidar multiplicar (PM − Pm) por <strong>12 meses</strong> antes de dividir entre 3: cuando la resta de años no es múltiplo de 3 (como 8 − 3 = 5 años), dividir directamente en años te lleva a decimales engañosos (1.666... años) que hacen fallar el cálculo de meses.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento del Sistema de Tercios</th>
+            <th>Función en la fórmula</th>
+            <th>Ejemplo práctico (Art. 188 CP: 3 a 8 años)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fórmula base</strong></td>
+            <td>X = [(PM − Pm) × 12] ÷ 3</td>
+            <td>[(8 − 3) × 12] ÷ 3 = <strong>20 meses</strong> por cada tercio.</td>
+          </tr>
+          <tr>
+            <td><strong>1er tercio (Inferior)</strong></td>
+            <td>Desde Pm hasta Pm + X.</td>
+            <td>De <strong>36 meses</strong> (3 años) a <strong>56 meses</strong> (4 años y 8 meses).</td>
+          </tr>
+          <tr>
+            <td><strong>2do tercio (Intermedio)</strong></td>
+            <td>Desde Pm + X hasta Pm + 2X.</td>
+            <td>De <strong>56 meses</strong> (4 años y 8 meses) a <strong>76 meses</strong> (6 años y 4 meses).</td>
+          </tr>
+          <tr>
+            <td><strong>3er tercio (Superior)</strong></td>
+            <td>Desde Pm + 2X hasta PM.</td>
+            <td>De <strong>76 meses</strong> (6 años y 4 meses) a <strong>96 meses</strong> (8 años).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>4. Desglose Paso a Paso en Meses: Construcción de los Tres Tercios</h4>
+    <p>El secreto para no marearte nunca con los tercios es <strong>olvidarte de los años al principio</strong> y jugar solo con <strong>meses</strong>, como si fueran monedas de un sol.</p>
+
+    <p><strong>Caso 1: Robo Simple (Art. 188 CP — De 3 a 8 años)</strong></p>
+    <ol>
+      <li><strong>Paso 1 — Pasa todo a meses (olvídate de los años por un momento):</strong> Como 1 año tiene <strong>12 meses</strong>, multiplicamos por 12. Piso mínimo (Pm): <strong>3 años × 12 = 36 meses</strong>. Techo máximo (PM): <strong>8 años × 12 = 96 meses</strong>.</li>
+      <li><strong>Paso 2 — ¿Cuánto mide todo el terreno entre el piso y el techo?</strong> Restamos el techo menos el piso: <strong>96 meses − 36 meses = 60 meses</strong> <em>(hay 60 meses de distancia entre 3 años y 8 años)</em>.</li>
+      <li><strong>Paso 3 — Parte esos 60 meses en 3 pedazos iguales (los 3 tercios):</strong> Dividimos esa distancia entre 3: <strong>60 meses ÷ 3 = 20 meses</strong>. Ese número <strong>20 meses es tu ladrillo</strong>: cada tercio va a medir exactamente 20 meses de ancho.</li>
+      <li><strong>Paso 4 — Arma los 3 cajones sumando de 20 en 20 (en meses):</strong> Arrancas desde el piso (36 meses) y vas sumando + 20 meses tres veces seguidas:
+        <ul>
+          <li><strong>1er Cajón (Tercio Inferior):</strong> Empieza en el piso (<strong>36 meses</strong>), le sumas un ladrillo (36 + 20) → llega hasta <strong>56 meses</strong> (va de 36 a 56 meses).</li>
+          <li><strong>2do Cajón (Tercio Intermedio):</strong> Empieza donde terminó el anterior (<strong>56 meses</strong>), le sumas otro ladrillo (56 + 20) → llega hasta <strong>76 meses</strong> (va de 56 a 76 meses).</li>
+          <li><strong>3er Cajón (Tercio Superior):</strong> Empieza donde terminó el anterior (<strong>76 meses</strong>), le sumas el último ladrillo (76 + 20) → llega hasta <strong>96 meses</strong> (exactamente el techo máximo; va de 76 a 96 meses).</li>
+        </ul>
+      </li>
+      <li><strong>Paso 5 — El truco fácil para volver a pasar los meses a AÑOS (Tabla del 12):</strong> 1 año = 12 meses • 2 años = 24 meses • 3 años = 36 meses • 4 años = 48 meses • 5 años = 60 meses • 6 años = 72 meses • 7 años = 84 meses • 8 años = 96 meses.
+        <ul>
+          <li><strong>¿Cuánto es 56 meses?</strong> El número de la tabla más cercano por debajo es <strong>48</strong> (= 4 años). De 48 para llegar a 56 faltan <strong>8 meses</strong> → <strong>4 años y 8 meses</strong>.</li>
+          <li><strong>¿Cuánto es 76 meses?</strong> El número de la tabla más cercano por debajo es <strong>72</strong> (= 6 años). De 72 para llegar a 76 faltan <strong>4 meses</strong> → <strong>6 años y 4 meses</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="box box-ok">
+      <span class="box-label">Resultado Final • Tres Cajones del Art. 188 CP</span>
+      <ul>
+        <li><strong>1er tercio:</strong> De <strong>3 años</strong> (36 m) a <strong>4 años y 8 meses</strong> (56 m). <em>(Si el acusado no tiene antecedentes penales —solo atenuante genérica—, el juez solo puede elegir un número dentro de este 1er cajón; no puede pasarse al 2do ni al 3er cajón).</em></li>
+        <li><strong>2do tercio:</strong> De <strong>4 años y 8 meses</strong> (56 m) a <strong>6 años y 4 meses</strong> (76 m).</li>
+        <li><strong>3er tercio:</strong> De <strong>6 años y 4 meses</strong> (76 m) a <strong>8 años</strong> (96 m).</li>
+      </ul>
+    </div>
+
+    <p><strong>Caso 2: Lesiones Leves (Art. 122 CP — De 2 a 5 años)</strong></p>
+    <ol>
+      <li><strong>Paso 1 — Pasa todo a meses:</strong> Piso mínimo (Pm): <strong>2 años × 12 = 24 meses</strong>. Techo máximo (PM): <strong>5 años × 12 = 60 meses</strong>.</li>
+      <li><strong>Paso 2 — Mide cuánto espacio hay entre el piso y el techo:</strong> <strong>60 meses − 24 meses = 36 meses</strong> de distancia total.</li>
+      <li><strong>Paso 3 — Divide esos 36 meses entre 3 para hallar el tamaño de cada cajón (X):</strong> <strong>36 meses ÷ 3 = 12 meses</strong> (ese es tu ladrillo).</li>
+      <li><strong>Paso 4 — Arma los 3 cajones sumando de 12 en 12 (en meses):</strong>
+        <ul>
+          <li><strong>1er Cajón (Tercio Inferior):</strong> De <strong>24 meses</strong> a <strong>36 meses</strong> (24 + 12).</li>
+          <li><strong>2do Cajón (Tercio Intermedio):</strong> De <strong>36 meses</strong> a <strong>48 meses</strong> (36 + 12).</li>
+          <li><strong>3er Cajón (Tercio Superior):</strong> De <strong>48 meses</strong> a <strong>60 meses</strong> (48 + 12).</li>
+        </ul>
+      </li>
+      <li><strong>Paso 5 — Vuelve a pasar los meses a AÑOS usando la tabla del 12:</strong> 24 meses = 2 años • 36 meses = 3 años • 48 meses = 4 años • 60 meses = 5 años.
+        <ul>
+          <li><strong>1er tercio (inferior):</strong> De <strong>2 años a 3 años</strong> (si no tiene antecedentes penales / solo atenuante genérica).</li>
+          <li><strong>2do tercio (intermedio):</strong> De <strong>3 años a 4 años</strong> (si concurren atenuantes y agravantes genéricas).</li>
+          <li><strong>3er tercio (superior):</strong> De <strong>4 años a 5 años</strong> (si solo tiene agravantes genéricas y ninguna atenuante).</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="box box-clave">
+      <span class="box-label">Mecanismo Invariable del Sistema de Tercios</span>
+      <p><strong>Pasar a meses → Restar (Techo − Piso) → Dividir entre 3 → Sumar el ladrillo tres veces.</strong></p>
+    </div>
+
+    <h3 id="sub-4-3">Submódulo 4.3: Tipo penal con agravantes específicas y supuestos agravados (Art. 189 CP)</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>En el submódulo anterior vimos qué pasa cuando un delito es "puro" (sin agravantes específicas): el juez parte el terreno en tres cajones iguales (<strong>sistema de tercios</strong>). Pero, ¿qué ocurre cuando el Código Penal convierte un delito simple en un delito agravado con una lista numerada de circunstancias específicas —como el <strong>Robo Agravado del artículo 189 CP</strong> (de noche, a mano armada, en casa habitada, en grupo, etc.)—?</p>
+    <p>Aquí cambia por completo la regla de juego: <strong>ya no se parte el terreno en 3 tercios</strong>. En su lugar, la Corte Suprema ordena usar una <strong>escalera de peldaños iguales</strong> (<strong>sistema escalonado</strong>). Cada agravante específica que el delincuente cometa en el hecho es un peldaño que lo hace subir automáticamente por encima del piso mínimo legal. Cuantas más agravantes específicas acumule en un mismo robo, más peldaños sube hacia el techo máximo.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • La Escalera Mecánica</span>
+      <p>Piénsalo como subir una <strong>escalera mecánica</strong> entre el primer piso (<strong>12 años</strong>) y el segundo piso (<strong>20 años</strong>). Si el primer párrafo del artículo 189 tiene <strong>8 agravantes específicas</strong> posibles, entonces esa escalera tiene <strong>8 escalones</strong> del mismo tamaño. El ladrón que entra a robar consumando el delito ya pisa el primer piso (12 años); si solo cometió <strong>1 agravante</strong>, sube <strong>1 escalón</strong>; si cometió <strong>3 agravantes</strong>, sube <strong>3 escalones</strong>; y solo si cometió las <strong>8 agravantes</strong> al mismo tiempo llega al techo máximo de 20 años.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El material desarrolla el modelo de dosimetría para <strong>delitos con agravantes específicas</strong> tomando como paradigma el <strong>artículo 189 del Código Penal (Robo Agravado)</strong> y aplicando la fórmula del <strong>Sistema Escalonado</strong> establecida por la jurisprudencia vinculante (Diap. 10, 11 y 12):</p>
+    <ul>
+      <li><strong>Primer párrafo:</strong> Pena privativa de libertad <strong>no menor de 12 ni mayor de 20 años</strong> (contiene <strong>8 circunstancias agravantes específicas</strong>).</li>
+      <li><strong>Segundo párrafo:</strong> Pena privativa de libertad <strong>no menor de 20 ni mayor de 30 años</strong> (contiene <strong>5 circunstancias agravantes específicas</strong>).</li>
+      <li><strong>Tercer párrafo:</strong> Pena de <strong>cadena perpetua</strong> (cuando el agente actúa en calidad de integrante de una organización criminal o si como consecuencia del hecho se produce la muerte o lesiones graves a la integridad física o mental de la víctima) (Diap. 10).</li>
+    </ul>
+
+    <div class="box box-def">
+      <span class="box-label">Fórmula del Sistema Escalonado (Diap. 11 y 12)</span>
+      <ul>
+        <li><strong>Pm</strong> = Pena mínima del párrafo correspondiente (en años o meses).</li>
+        <li><strong>PM</strong> = Pena máxima del párrafo correspondiente (en años o meses).</li>
+        <li><strong>N</strong> = Número total de circunstancias agravantes específicas previstas en ese párrafo de la ley.</li>
+        <li><strong>E</strong> = Valor aritmético de cada <strong>escalón</strong> (el peso en meses de cada agravante específica).</li>
+      </ul>
+      <div class="formula-line">E = [ (PM − Pm) × 12 meses ] ÷ N</div>
+      <div class="formula-line">Pena Concreta = Pm + (E × número de agravantes concurrentes en el caso)</div>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • Concurrencia de Párrafos</span>
+      <p>Este sistema escalonado fue consolidado por el <strong>Acuerdo Plenario N.° 001-2023/CIJ-112</strong> (y previamente esbozado en el Acuerdo Plenario N.° 2-2010/CJ-116 y la Casación N.° 66-2017/Junín). Una regla de oro que establece el Acuerdo Plenario 001-2023 para el artículo 189 CP es qué ocurre cuando concurren <strong>agravantes de distintos párrafos</strong> (por ejemplo, una del primer párrafo y otra del segundo párrafo): en ese caso, el marco punitivo base lo fija el <strong>párrafo más grave</strong> (segundo párrafo: de 20 a 30 años), y las agravantes del párrafo inferior (primer párrafo) operan como circunstancias que incrementan el puntaje dentro de esa escala superior.</p>
+    </div>
+
+    <h4>3. En la Cancha: Caso Práctico Aplicado (2 Agravantes Específicas del Primer Párrafo)</h4>
+    <p>Un sujeto roba un celular <strong>durante la noche</strong> (agravante 1) y <strong>a mano armada</strong> (agravante 2). Concurren <strong>2 agravantes específicas</strong>:</p>
+    <ol>
+      <li><strong>Identifica los datos del primer párrafo del Art. 189 CP:</strong> Piso mínimo (Pm): <strong>12 años × 12 = 144 meses</strong>. Techo máximo (PM): <strong>20 años × 12 = 240 meses</strong>. Total de agravantes (N): <strong>8 agravantes</strong>.</li>
+      <li><strong>Mide todo el terreno entre el piso y el techo:</strong> <strong>240 meses − 144 meses = 96 meses</strong>.</li>
+      <li><strong>Divide esos 96 meses entre las 8 agravantes (N) para hallar el tamaño de cada escalón (E):</strong> <strong>E = 96 meses ÷ 8 = 12 meses</strong>. En el primer párrafo del robo agravado, <strong>cada escalón (cada agravante específica) vale exactamente 12 meses (1 año)</strong>.</li>
+      <li><strong>Sube los escalones según las agravantes cometidas:</strong> 2 agravantes × 12 meses = <strong>24 meses (2 años)</strong>. Sumamos al piso mínimo: <strong>144 meses + 24 meses = 168 meses</strong> → 168 ÷ 12 = <strong>14 años</strong> (12 años + 2 años = 14 años).</li>
+    </ol>
+
+    <h4>4. Grietas del Sistema y Matriz del Artículo 189 CP</h4>
+    <p>La cáscara de plátano más peligrosa ocurre cuando <strong>concurren simultáneamente agravantes de distinto nivel</strong> —por ejemplo, una del primer párrafo (de noche) y una del segundo párrafo (sobre bien mueble de persona con discapacidad o con lesiones leves)—. Si el fiscal o el juez calcula por separado el primer párrafo y luego le suma el segundo, infla ilegalmente la condena. La regla del <strong>Acuerdo Plenario 001-2023</strong> es estricta: <strong>el marco punitivo aplicable es únicamente el del nivel más grave</strong> (segundo párrafo: de 20 a 30 años, donde cada uno de sus 5 escalones vale 120 meses ÷ 5 = <strong>24 meses</strong>, o sea <strong>2 años por escalón</strong>).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel del Art. 189 CP (Robo Agravado)</th>
+            <th>Marco Abstracto (Pm a PM)</th>
+            <th>Total de Agravantes (N)</th>
+            <th>Fórmula del Escalón (E)</th>
+            <th>Valor de cada Agravante (E)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Primer Párrafo</strong></td>
+            <td>De 12 a 20 años (144 a 240 m)</td>
+            <td>8 agravantes</td>
+            <td>(240 − 144) ÷ 8 = 96 ÷ 8</td>
+            <td><strong>12 meses</strong> (1 año por agravante)</td>
+          </tr>
+          <tr>
+            <td><strong>Segundo Párrafo</strong></td>
+            <td>De 20 a 30 años (240 a 360 m)</td>
+            <td>5 agravantes</td>
+            <td>(360 − 240) ÷ 5 = 120 ÷ 5</td>
+            <td><strong>24 meses</strong> (2 años por agravante)</td>
+          </tr>
+          <tr>
+            <td><strong>Tercer Párrafo</strong></td>
+            <td>Cadena perpetua</td>
+            <td>2 supuestos (Org. criminal / muerte o lesiones graves)</td>
+            <td>Pena única indivisible</td>
+            <td><strong>Cadena perpetua</strong> (no hay escalones)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Resolución Cristalina Paso a Paso: Caso con 3 Agravantes Específicas (Primer Párrafo Art. 189 CP)</h4>
+    <p><strong>Supuesto planteado:</strong> Un sujeto consuma un robo agravado cometiendo <strong>3 circunstancias agravantes específicas del primer párrafo</strong>: (1) durante la noche, (2) a mano armada, y (3) en concurso de dos o más personas.</p>
+
+    <div class="box box-ok">
+      <span class="box-label">Resolución Paso a Paso</span>
+      <ol>
+        <li><strong>Piso mínimo legal:</strong> El primer párrafo del Art. 189 CP arranca en <strong>12 años</strong> (12 × 12 = <strong>144 meses</strong>).</li>
+        <li><strong>Valor de cada escalón:</strong> La distancia entre 12 y 20 años son 96 meses; al dividirla entre las 8 agravantes (96 ÷ 8), cada agravante vale <strong>12 meses (exactamente 1 año)</strong>.</li>
+        <li><strong>Escalones que subimos:</strong> Cometió <strong>3 agravantes específicas</strong> (durante la noche +1 año; a mano armada +1 año; en concurso de dos o más personas +1 año) → <strong>3 × 12 meses = 36 meses (3 años)</strong>.</li>
+        <li><strong>Suma final:</strong> En meses: <strong>144 + 36 = 180 meses</strong>. En años: <strong>12 + 3 = 15 años</strong>.</li>
+      </ol>
+      <p><strong>Resultado final:</strong> Le corresponde una pena concreta exacta de <strong>15 años (180 meses)</strong> de pena privativa de libertad. En el primer párrafo del robo agravado la regla directa es: <strong>12 años de base + 1 año por cada agravante cometida</strong> (12 + 3 = 15 años).</p>
+    </div>
+
+    <h3 id="sub-4-4">Submódulo 4.4: Metodología del Sistema Escalonado en el Acuerdo Plenario 001-2023 (FJ. 25 y FJ. 32)</h3>
+
+    <h4>1. La Lógica de Sentido Común (De Cero a la Intuición)</h4>
+    <p>Ya conoces las dos calculadoras del juez penal: la de los <strong>3 tercios</strong> y la de los <strong>escalones</strong>. La pregunta definitiva que separa a un abogado amateur de un litigante experto es: <strong>¿cuándo saco de la mochila la calculadora de tercios y cuándo saco la calculadora de escalones?</strong> El <strong>Fundamento Jurídico 25 del Acuerdo Plenario 001-2023</strong> traza una frontera de acero para acabar con la confusión: la calculadora de <strong>tercios</strong> es exclusiva para delitos que tienen una pena fija sin lista de agravantes específicas (el tipo base o los delitos agravados autónomos), mientras que la calculadora <strong>escalonada</strong> se activa únicamente cuando el delito trae una lista numerada de circunstancias agravantes específicas que van subiendo la pena una por una.</p>
+
+    <div class="box box-caso">
+      <span class="box-label">Analogía Práctica • Dos Tipos de Edificios</span>
+      <p>Piénsalo como dos tipos de edificios. El primer edificio es una <strong>torre lisa de oficinas</strong> sin pisos intermedios marcados en la ley: como el arquitecto solo te dio la altura del suelo y la del techo, tú la divides en <strong>tres pisos iguales (tercios)</strong>. El segundo edificio es una <strong>escalera con peldaños ya dibujados por el legislador</strong> (agravante 1, agravante 2, agravante 3...): ahí no partes el edificio en tres tercios, sino que subes <strong>peldaño por peldaño (sistema escalonado)</strong> según cuántas agravantes cometió el acusado.</p>
+    </div>
+
+    <h4>2. La Sustancia Técnica y el Documento (Rigor Académico)</h4>
+    <p>El documento concluye con la regla matriz de aplicación contenida en el <strong>Fundamento Jurídico 25 del Acuerdo Plenario N.° 001-2023/CIJ-112</strong>, la cual distribuye el ámbito operativo de ambos esquemas aritméticos (Diap. 13):</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Ámbito del Sistema de Tercios</div>
+        <p>Debe utilizarse exclusivamente en los <strong>tipos penales básicos</strong> y en los <strong>supuestos agravados autónomos</strong> que no contemplen circunstancias agravantes específicas en su estructura típica.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Ámbito del Sistema Escalonado</div>
+        <p>Debe utilizarse en todos aquellos tipos penales que incorporen <strong>circunstancias agravantes específicas</strong> (como ocurre en el robo agravado, hurto agravado, sicariato, entre otros).</p>
+      </div>
+    </div>
+
+    <p><strong>Fundamento dogmático de esta división:</strong> El Acuerdo Plenario justifica esta bifurcación en la necesidad de evitar que las circunstancias agravantes específicas sean valoradas de manera indiscriminada junto con las agravantes genéricas del <strong>artículo 46 del Código Penal</strong>, asegurando así la estricta proporcionalidad y legalidad en la dosificación cuantitativa (Diap. 13).</p>
+
+    <div class="box box-clave">
+      <span class="box-label">Contexto Complementario • ¿Qué es un Supuesto Agravado Autónomo?</span>
+      <p>Es un artículo del Código Penal que castiga una conducta más grave que el tipo base, pero <strong>sin enlistar circunstancias agravantes específicas</strong> (por ejemplo, el <strong>Parricidio</strong> del Art. 107 CP o el <strong>Homicidio Calificado / Asesinato</strong> del Art. 108 CP cuando se analiza como marco único sin sub-escalas numeradas en serie, o el <strong>Peculado Doloso agravado</strong> por destino asistencial). En esos delitos, como el legislador no diseñó una lista de escalones sumables entre sí, el juez aplica el <strong>sistema de tercios</strong> sobre su marco abstracto. Por el contrario, cuando el artículo sí enumera una lista cerrada de agravantes (como los numerales 1 al 8 del primer párrafo del Art. 189 CP), opera obligatoriamente el <strong>sistema escalonado</strong>.</p>
+    </div>
+
+    <h4>3. En la Cancha: Dos Audiencias en una Misma Semana</h4>
+    <ul>
+      <li><strong>Audiencia 1 (Lunes) — Homicidio Simple (Art. 106 CP: 6 a 20 años):</strong> Es un <strong>tipo penal básico</strong> sin circunstancias agravantes específicas → usas el <strong>Sistema de Tercios</strong>. Tomas la distancia entre 6 y 20 años (14 años = 168 meses), la divides entre <strong>3</strong> (<strong>56 meses</strong> por tercio) y ubicas al acusado en el tercio inferior, intermedio o superior según sus circunstancias genéricas (Art. 46 CP).</li>
+      <li><strong>Audiencia 2 (Miércoles) — Hurto Agravado (Art. 186 CP, primer párrafo: 3 a 6 años, con 6 agravantes específicas):</strong> Prohibido usar tercios → activas el <strong>Sistema Escalonado</strong>. Tomas la distancia entre 3 y 6 años (3 años = 36 meses), la divides entre las <strong>6 agravantes específicas</strong> de ese párrafo (36 ÷ 6 = <strong>6 meses por escalón</strong>) y sumas 6 meses al mínimo legal por cada agravante específica acreditada.</li>
+    </ul>
+
+    <h4>4. Grietas del Sistema y Cuadro Comparativo Definitivo (FJ. 25)</h4>
+    <p>La cáscara de plátano más frecuente en las salas penales ocurre cuando un fiscal o juez aplica el <strong>sistema de tercios a un delito con agravantes específicas</strong> (por ejemplo, divide los 8 años de diferencia del robo agravado entre 3 tercios en lugar de dividirlos entre 8 escalones). Esa mezcla es causal directa de <strong>nulidad o revocatoria de la pena en segunda instancia o casación</strong>, pues vulnera la doctrina legal vinculante del <strong>FJ. 25 del Acuerdo Plenario 001-2023</strong>. Además, si en un delito con agravantes específicas también concurren <strong>agravantes genéricas</strong> (como reincidencia o habitualidad), el Acuerdo Plenario 001-2023 establece reglas específicas para su cómputo sin destruir la estructura escalonada, evitando siempre la doble valoración prohibida en el FJ. 18.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio de Comparación (FJ. 25 AP 001-2023)</th>
+            <th>Sistema de Tercios</th>
+            <th>Sistema Escalonado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>¿A qué delitos se aplica?</strong></td>
+            <td><strong>Tipos penales básicos</strong> y <strong>supuestos agravados autónomos</strong> (sin lista de agravantes específicas).</td>
+            <td>Delitos que contienen <strong>circunstancias agravantes específicas</strong> (ej. Robo agravado, Hurto agravado).</td>
+          </tr>
+          <tr>
+            <td><strong>Divisor de la fórmula</strong></td>
+            <td>Siempre se divide entre <strong>3</strong> (tercio inferior, intermedio y superior).</td>
+            <td>Se divide entre <strong>N</strong> (el número total de agravantes específicas de ese párrafo).</td>
+          </tr>
+          <tr>
+            <td><strong>Factor que mueve la pena</strong></td>
+            <td>Circunstancias <strong>atenuantes y agravantes genéricas</strong> (Art. 46 CP).</td>
+            <td>Cantidad de <strong>circunstancias agravantes específicas</strong> cometidas en el caso.</td>
+          </tr>
+          <tr>
+            <td><strong>Consecuencia si se usa al revés</strong></td>
+            <td>Nulidad/revocatoria por infracción al Acuerdo Plenario 001-2023 (FJ. 25).</td>
+            <td>Nulidad/revocatoria por infracción al Acuerdo Plenario 001-2023 (FJ. 25).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>5. Control de Calidad Socrático Final: Alegato de Nulidad por Infracción al FJ. 25</h4>
+    <p><strong>Supuesto planteado:</strong> En una sentencia condenatoria por <strong>Robo Agravado</strong> (Art. 189 CP, primer párrafo: de 12 a 20 años con 8 agravantes específicas), el juez divide el espacio punitivo entre 12 y 20 años en tres tercios iguales y ubica al acusado en el tercio intermedio.</p>
+
+    <div class="box box-ok">
+      <span class="box-label">Resolución Magistral • Estructura de Apelación o Casación</span>
+      <ol>
+        <li><strong>¿Por qué es ilegal el método del juez?</strong> Porque el delito de <strong>Robo Agravado (Art. 189 CP)</strong> es un tipo penal estructurado sobre la base de un catálogo cerrado de <strong>circunstancias agravantes específicas</strong> (8 agravantes en su primer párrafo). Aplicar el sistema de tercios desnaturaliza la estructura típica diseñada por el legislador y mezcla indebidamente el peso tasado de las agravantes específicas con las circunstancias genéricas del artículo 46 CP, afectando los principios de legalidad y proporcionalidad.</li>
+        <li><strong>¿Qué sistema debió aplicar obligatoriamente?</strong> El <strong>Sistema Escalonado</strong>: el espacio punitivo entre el mínimo (12 años = 144 meses) y el máximo (20 años = 240 meses) se divide entre el número total de agravantes específicas de ese párrafo (N = 8), asignando a cada escalón un valor exacto de <strong>12 meses (1 año)</strong> y sumando únicamente tantos escalones como agravantes específicas hayan sido acreditadas en el caso concreto.</li>
+        <li><strong>¿En qué tipos de delitos sí corresponde usar el Sistema de Tercios?</strong> Exclusivamente en los <strong>tipos penales básicos</strong> (sin circunstancias agravantes específicas, como Robo Simple Art. 188 CP u Homicidio Simple Art. 106 CP) y en los <strong>supuestos agravados autónomos</strong> (modalidades más graves con marco punitivo propio, pero sin enlistar circunstancias agravantes específicas sumables en escalones).</li>
+      </ol>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MÓDULO 5 -->
+    <!-- ===================================================== -->
+    <h2 id="mod-5">MÓDULO 5 (Apéndice Práctico de Clase): Cálculo de la Pena de Multa (Días-Multa — Arts. 41 al 45 y 56 CP)</h2>
+
+    <h3 id="sub-5-1">Submódulo 5.1: Conversión de Días-Multa a Soles paso a paso según ejemplo de pizarra</h3>
+    <p>La ley penal peruana (<strong>artículos 41 al 44 del Código Penal</strong>) <strong>no dice "paga S/ 2,000 de multa"</strong>, porque no es lo mismo multar a un millonario que a alguien que gana el sueldo mínimo. Por eso la ley crea la unidad llamada <strong>Día-Multa (Art. 41 CP)</strong> y obliga a convertir los días-multa en soles reales siguiendo una receta estricta de <strong>4 pasos</strong>.</p>
+
+    <div class="box box-def">
+      <span class="box-label">Transcripción Exacta de la Pizarra de Clase (180 Días-Multa • RMV 2026)</span>
+      <ul>
+        <li><strong>1er paso:</strong> RMV (2026) → <strong>S/ 1,230 = IM</strong> <em>(Ingreso Mensual)</em></li>
+        <li><strong>2do paso:</strong> ID = IM ÷ 30 = <strong>S/ 41</strong> <em>(Ingreso Diario)</em></li>
+        <li><strong>3er paso:</strong> 25% − 50% (ID) = 25% (41.00) = <strong>S/ 10.25 = 1DM</strong> <em>(Valor de 1 Día-Multa)</em></li>
+        <li><strong>Remate final:</strong> 180 × 10.25 = <strong>S/ 1,845 soles</strong></li>
+      </ul>
+    </div>
+
+    <h4>Explicación Detallada Paso a Paso</h4>
+    <ol>
+      <li><strong>Paso 1 — Averiguar cuánto gana al mes el condenado (IM = Ingreso Mensual):</strong> Primero miras cuánto gana mensualmente el acusado. Si no tiene trabajo fijo o no se puede probar cuánto gana (como en el ejemplo de la pizarra), la ley ordena tomar como base la <strong>Remuneración Mínima Vital (RMV)</strong> vigente. En la pizarra: <strong>IM = S/ 1,230</strong>.</li>
+      <li><strong>Paso 2 — Averiguar cuánto gana en UN solo día (ID = Ingreso Diario):</strong> Como un mes comercial tiene <strong>30 días</strong>, divides el sueldo mensual entre 30: <strong>ID = 1,230 ÷ 30 = S/ 41</strong>. Esto significa que esa persona gana <strong>41 soles por cada día</strong> de su vida.</li>
+      <li><strong>Paso 3 — Calcular cuánto vale 1 Día-Multa (1DM) usando el porcentaje de ley:</strong> El <strong>artículo 43 del Código Penal</strong> dice que el juez <strong>no le puede quitar todo lo que gana en el día</strong> (porque tiene que comer y sobrevivir). La ley ordena que <strong>1 Día-Multa</strong> valga únicamente entre el <strong>25% (mínimo) y el 50% (máximo)</strong> de su ingreso diario (ID). En la pizarra se eligió el porcentaje mínimo (<strong>25%</strong>, es decir, la cuarta parte de su ingreso diario): <strong>25% de S/ 41 = 41 ÷ 4 = S/ 10.25</strong>. En este juicio, <strong>cada Día-Multa (1DM) vale exactamente S/ 10.25</strong>.</li>
+      <li><strong>Paso 4 — Multiplicar el valor de 1 Día-Multa por el total de días-multa de la condena:</strong> Si la condena arroja <strong>180 días-multa</strong>, multiplicas esos 180 días por lo que vale cada día (S/ 10.25): <strong>180 × S/ 10.25 = S/ 1,845 soles</strong>. El condenado deberá pagar <strong>S/ 1,845 soles</strong> al Estado por concepto de pena de multa.</li>
+    </ol>
+
+    <div class="box box-alerta">
+      <span class="box-label">Conversión por Incumplimiento • Art. 56 CP</span>
+      <p>Si el condenado no paga esa multa voluntariamente, el <strong>artículo 56 del Código Penal</strong> permite convertirla en <strong>pena privativa de libertad</strong> a razón de <strong>1 día de cárcel por cada día-multa no pagado</strong>.</p>
+    </div>
+
+    <h3 id="sub-5-2">Submódulo 5.2: Fundamento aritmético del 25% y criterios legales para fijar el porcentaje entre 25% y 50% (Arts. 43 y 45 CP)</h3>
+
+    <h4>1. ¿De dónde sale el "4" (la cuarta parte) al calcular el 25%?</h4>
+    <p>Ese "4" es pura matemática básica, no es un artículo del Código Penal: un total completo es el <strong>100%</strong>; si divides <strong>100% entre 4</strong>, te da <strong>25%</strong>. Por eso, sacar el <strong>25%</strong> de cualquier número es exactamente lo mismo que <strong>dividir ese número entre 4</strong> (sacarle la cuarta parte). Con los <strong>S/ 41</strong> de la pizarra:</p>
+    <ul>
+      <li>Multiplicando: <strong>41 × 0.25 = 10.25</strong>.</li>
+      <li>Dividiendo entre 4 (atajo mental sin calculadora): <strong>41 ÷ 4 = 10.25</strong>.</li>
+      <li><em>Nota para el 50%:</em> Si quisieras sacar el <strong>50%</strong>, el atajo es dividir entre <strong>2</strong>, porque 50% es la mitad (<strong>41 ÷ 2 = 20.50</strong>).</li>
+    </ul>
+
+    <h4>2. ¿Cómo elige el juez entre 25%, 30% o 50%? (Prohibido hacerlo "al champazo")</h4>
+    <p><strong>¡Jamás al champazo!</strong> Si un juez pone "30%" sin explicar por qué, la sentencia es apelable por <strong>falta de motivación</strong>. El <strong>artículo 43 del Código Penal</strong> le da al juez un rango entre <strong>25% (piso mínimo)</strong> y <strong>50% (techo máximo)</strong>, y el <strong>artículo 45 del Código Penal</strong> indica qué circunstancias de la vida del acusado debe evaluar para mover esa aguja:</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Cuándo fija el mínimo (25%)</div>
+        <p>Cuando el acusado tiene <strong>cargas familiares</strong> (hijos menores, padres ancianos que dependen de él), <strong>deudas acreditadas</strong>, <strong>carencias sociales</strong> o gana apenas el sueldo mínimo (RMV). Al tener poco dinero y familia que mantener, se aplica el mínimo (<strong>25%</strong>) para no dejar a su familia en la calle. <em>(Por eso en la pizarra se usó 25%, pues ganaba solo la RMV de S/ 1,230).</em></p>
+      </div>
+      <div class="card">
+        <div class="card-title">Cuándo sube al 35%, 40% o 50%</div>
+        <p>Cuando el acusado tiene <strong>alta capacidad económica</strong>, no tiene cargas familiares, posee bienes o propiedades a su nombre o demuestra solvencia económica de sobra. El juez motiva que, al percibir altos ingresos sin carga familiar, fija el <strong>50%</strong> de su ingreso diario para que sienta el peso real de la sanción económica.</p>
+      </div>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Resumen de Bolsillo • Fórmula de 4 Líneas para Examen</span>
+      <ol>
+        <li><strong>IM (Ingreso Mensual):</strong> Sueldo del acusado (o RMV si no tiene).</li>
+        <li><strong>ID (Ingreso Diario):</strong> IM ÷ 30.</li>
+        <li><strong>1DM (Valor de 1 Día-Multa):</strong> Entre el <strong>25% y 50%</strong> del ID según capacidad económica y cargas familiares (Arts. 43 y 45 CP).</li>
+        <li><strong>Multa Total en Soles:</strong> Número de días-multa × 1DM.</li>
+      </ol>
+    </div>
+
+  </main>
+
+  <script>
+    (function() {
+      // Generación automática del menú lateral (Drawer) leyendo todos los h2 y h3 del documento
+      var navList = document.getElementById('drawerNavList');
+      var headings = document.querySelectorAll('main h2, main h3');
+      for (var i = 0; i < headings.length; i++) {
+        var h = headings[i];
+        if (!h.id) {
+          h.id = 'sec-' + i;
+        }
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        a.className = h.tagName.toLowerCase() === 'h2' ? 'drawer-link-mod' : 'drawer-link-sub';
+        li.appendChild(a);
+        navList.appendChild(li);
+      }
+
+      var openBtn = document.getElementById('openDrawerBtn');
+      var closeBtn = document.getElementById('closeDrawerBtn');
+      var overlay = document.getElementById('drawerOverlay');
+      var drawer = document.getElementById('drawerPanel');
+      var printBtn = document.getElementById('printPdfBtn');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+
+      var links = drawer.querySelectorAll('a');
+      for (var j = 0; j < links.length; j++) {
+        links[j].addEventListener('click', closeDrawer);
+      }
+
+      printBtn.addEventListener('click', function() {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
